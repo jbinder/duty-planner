@@ -319,7 +319,9 @@ class Scheduler {
 				'status'   => $status,
 				'open'     => $open_block,
 				'covered'  => $covered_block,
-			)
+			),
+			array(),
+			(string) Settings::get( 'list_from_email' )
 		);
 		return array( 'open' => count( $open ), 'covered' => count( $covered ) );
 	}

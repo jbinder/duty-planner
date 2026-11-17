@@ -93,9 +93,10 @@ class Mailer {
 
 	/**
 	 * @param string|string[] $to
-	 * @param string[]        $headers Extra mail headers, e.g. Reply-To.
+	 * @param string[]        $headers    Extra mail headers, e.g. Reply-To.
+	 * @param string          $from_email Sender for this mail only; empty means the general sender setting.
 	 */
-	public static function send_template( string $key, $to, array $vars, array $headers = array() ): bool {
+	public static function send_template( string $key, $to, array $vars, array $headers = array(), string $from_email = '' ): bool {
 		$settings = Settings::all();
 		$vars    += array(
 			'site'         => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
@@ -104,7 +105,7 @@ class Mailer {
 		$subject = self::render( $settings[ "tpl_{$key}_subject" ], $vars );
 		// Empty placeholders (like {covered}) shouldn't leave a gap of blank lines behind.
 		$body    = preg_replace( "/\n{3,}/", "\n\n", self::render( str_replace( "\r\n", "\n", $settings[ "tpl_{$key}_body" ] ), $vars ) );
-		return self::send( $to, $subject, $body, $headers );
+		return self::send( $to, $subject, $body, $headers, $from_email );
 	}
 
 	public static function registration_vars( $spot, $reg ): array {
@@ -213,16 +214,22 @@ class Mailer {
 
 	/**
 	 * @param string|string[] $to
-	 * @param string[]        $headers Extra mail headers.
+	 * @param string[]        $headers    Extra mail headers.
+	 * @param string          $from_email Sender for this mail only; empty means the general sender setting.
 	 */
-	public static function send( $to, string $subject, string $body, array $headers = array() ): bool {
+	public static function send( $to, string $subject, string $body, array $headers = array(), string $from_email = '' ): bool {
 		$from_name  = Settings::get( 'from_name' );
-		$from_email = Settings::get( 'from_email' );
+		$from_email = $from_email ?: Settings::get( 'from_email' );
 		$name_cb    = static function () use ( $from_name ) {
 			return $from_name;
 		};
 		$email_cb   = static function () use ( $from_email ) {
 			return $from_email;
+		};
+		// Bounces go to the envelope sender, which WordPress leaves to the server (often an
+		// address nobody reads). Point it at the configured sender, so they reach a real mailbox.
+		$sender_cb  = static function ( $mailer ) use ( $from_email ) {
+			$mailer->Sender = $from_email;
 		};
 
 		if ( $from_name ) {
@@ -230,12 +237,14 @@ class Mailer {
 		}
 		if ( $from_email ) {
 			add_filter( 'wp_mail_from', $email_cb );
+			add_action( 'phpmailer_init', $sender_cb );
 		}
 
 		$sent = wp_mail( $to, $subject, $body, array_merge( array( 'Content-Type: text/plain; charset=UTF-8' ), $headers ) );
 
 		remove_filter( 'wp_mail_from_name', $name_cb );
 		remove_filter( 'wp_mail_from', $email_cb );
+		remove_action( 'phpmailer_init', $sender_cb );
 		return (bool) $sent;
 	}
 }

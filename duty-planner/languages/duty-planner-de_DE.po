@@ -255,7 +255,7 @@ msgstr "Wiederholung"
 
 #: admin/class-spots-list-table.php:29
 #: admin/views/settings.php:136
-#: admin/views/settings.php:176
+#: admin/views/settings.php:183
 #: admin/views/spot-edit.php:109
 #: includes/class-shortcode.php:78
 msgid "Time"
@@ -415,7 +415,7 @@ msgid "Duty"
 msgstr "Dienst"
 
 #: admin/views/schedule.php:67
-#: admin/views/settings.php:241
+#: admin/views/settings.php:248
 #: admin/views/spot-edit.php:55
 msgid "Status"
 msgstr "Status"
@@ -559,12 +559,9 @@ msgid "Sender name"
 msgstr "Absendername"
 
 #: admin/views/settings.php:90
+#: admin/views/settings.php:168
 msgid "Sender email"
 msgstr "Absender-E-Mail"
-
-#: admin/views/settings.php:93
-msgid "Optional. Leave empty to use the WordPress default."
-msgstr "Optional. Leer lassen, um die WordPress-Voreinstellung zu verwenden."
 
 #: admin/views/settings.php:98
 msgid "Reminders"
@@ -608,12 +605,12 @@ msgid "One email address per line. Leave empty to disable the alert."
 msgstr "Eine E-Mail-Adresse pro Zeile. Leer lassen, um den Hinweis abzuschalten."
 
 #: admin/views/settings.php:128
-#: admin/views/settings.php:168
+#: admin/views/settings.php:175
 msgid "Send on"
 msgstr "Senden am"
 
 #: admin/views/settings.php:135
-#: admin/views/settings.php:175
+#: admin/views/settings.php:182
 msgid "at"
 msgstr "um"
 
@@ -656,123 +653,123 @@ msgstr "Ort"
 msgid "Name of the room or place the duties are for, e.g. \"Open Space\". Used as {location} in the subject; empty means the site title."
 msgstr "Name des Raums oder Orts, für den die Dienste sind, z. B. „Open Space“. Wird im Betreff als {location} verwendet; leer heißt: der Titel der Website."
 
-#: admin/views/settings.php:180
+#: admin/views/settings.php:187
 msgid "Covers"
 msgstr "Zeitraum"
 
-#: admin/views/settings.php:183
+#: admin/views/settings.php:190
 msgid "weeks, starting"
 msgstr "Wochen, beginnend"
 
-#: admin/views/settings.php:184
+#: admin/views/settings.php:191
 msgid "Start of the period"
 msgstr "Beginn des Zeitraums"
 
-#: admin/views/settings.php:185
+#: admin/views/settings.php:192
 msgid "with the following week (Mon)"
 msgstr "mit der folgenden Woche (Mo)"
 
-#: admin/views/settings.php:186
+#: admin/views/settings.php:193
 msgid "with the rest of the current week"
 msgstr "mit dem Rest der aktuellen Woche"
 
-#: admin/views/settings.php:188
+#: admin/views/settings.php:195
 msgid "The mail still goes out once a week, so with 2 or more weeks each duty shows up in several mails."
 msgstr "Die Mail geht trotzdem einmal pro Woche raus – bei 2 oder mehr Wochen taucht jeder Dienst also in mehreren Mails auf."
 
-#: admin/views/settings.php:193
+#: admin/views/settings.php:200
 msgid "Sign-up allowlist"
 msgstr "Freigabeliste für Anmeldungen"
 
-#: admin/views/settings.php:196
+#: admin/views/settings.php:203
 msgid "Allowed people"
 msgstr "Zugelassene Personen"
 
-#: admin/views/settings.php:199
+#: admin/views/settings.php:206
 msgid "Optional. One email address or @domain per line. If filled, only matching addresses can sign up. Leave empty to allow everyone. Spots with their own allowlist use that instead."
 msgstr "Optional. Eine E-Mail-Adresse oder @domain pro Zeile. Wenn ausgefüllt, können sich nur passende Adressen anmelden. Leer lassen, um alle zuzulassen. Dienste mit eigener Freigabeliste verwenden stattdessen diese."
 
-#: admin/views/settings.php:204
+#: admin/views/settings.php:211
 msgid "Email templates"
 msgstr "E-Mail-Vorlagen"
 
-#: admin/views/settings.php:206
+#: admin/views/settings.php:213
 msgid "Available placeholders"
 msgstr "Verfügbare Platzhalter"
 
-#: admin/views/settings.php:218
+#: admin/views/settings.php:225
 msgid "Subject"
 msgstr "Betreff"
 
-#: admin/views/settings.php:219
+#: admin/views/settings.php:226
 msgid "Body"
 msgstr "Text"
 
-#: admin/views/settings.php:225
+#: admin/views/settings.php:232
 msgid "Empty fields are reset to the default text."
 msgstr "Leere Felder werden auf den Standardtext zurückgesetzt."
 
-#: admin/views/settings.php:229
+#: admin/views/settings.php:236
 msgid "Data"
 msgstr "Daten"
 
-#: admin/views/settings.php:232
+#: admin/views/settings.php:239
 msgid "Uninstall"
 msgstr "Deinstallation"
 
-#: admin/views/settings.php:233
+#: admin/views/settings.php:240
 msgid "Delete all spots, registrations and settings when the plugin is deleted"
 msgstr "Alle Dienste, Anmeldungen und Einstellungen löschen, wenn das Plugin gelöscht wird"
 
-#: admin/views/settings.php:237
+#: admin/views/settings.php:244
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: admin/views/settings.php:244
+#: admin/views/settings.php:251
 msgid "Next background check:"
 msgstr "Nächste Hintergrundprüfung:"
 
-#: admin/views/settings.php:245
+#: admin/views/settings.php:252
 msgid "not scheduled"
 msgstr "nicht geplant"
 
-#: admin/views/settings.php:246
+#: admin/views/settings.php:253
 msgid "(runs every 15 minutes via WP-Cron; on low-traffic sites set up a real cron job calling wp-cron.php)"
 msgstr "(läuft alle 15 Minuten über WP-Cron; richte auf Websites mit wenig Besuchern einen echten Cronjob ein, der wp-cron.php aufruft)"
 
-#: admin/views/settings.php:249
+#: admin/views/settings.php:256
 msgid "Alert this week:"
 msgstr "Hinweis diese Woche:"
 
-#: admin/views/settings.php:252
-#: admin/views/settings.php:260
+#: admin/views/settings.php:259
+#: admin/views/settings.php:267
 msgid "(already done)"
 msgstr "(bereits erledigt)"
 
-#: admin/views/settings.php:256
+#: admin/views/settings.php:263
 msgid "Mailing list mail this week:"
 msgstr "Mail an die Mailingliste diese Woche:"
 
-#: admin/views/settings.php:263
+#: admin/views/settings.php:270
 msgid "off (no mailing list address)"
 msgstr "aus (keine Adresse der Mailingliste)"
 
-#: admin/views/settings.php:270
+#: admin/views/settings.php:277
 msgid "Send admin alert now"
 msgstr "Admin-Hinweis jetzt senden"
 
 #. translators: %s: period
-#: admin/views/settings.php:275
+#: admin/views/settings.php:282
 #, php-format
 msgid "Checks %s and emails the recipients if any duty is understaffed. Does not affect the weekly schedule."
 msgstr "Prüft den Zeitraum %s und benachrichtigt die Empfänger per E-Mail, falls ein Dienst unterbesetzt ist. Der wöchentliche Versand bleibt davon unberührt."
 
-#: admin/views/settings.php:285
+#: admin/views/settings.php:292
 msgid "Send mailing list mail now"
 msgstr "Mail an die Mailingliste jetzt senden"
 
 #. translators: %s: period
-#: admin/views/settings.php:290
+#: admin/views/settings.php:297
 #, php-format
 msgid "Sends the overview for %s to the mailing list. Does not affect the weekly schedule."
 msgstr "Sendet die Übersicht für %s an die Mailingliste. Ändert nichts am wöchentlichen Versand."
@@ -1364,27 +1361,27 @@ msgstr "Nur Mailingliste: der oben eingestellte Ort (oder der Titel der Website)
 msgid "Mailing list only: number of weeks covered"
 msgstr "Nur Mailingliste: Anzahl der abgedeckten Wochen"
 
-#: includes/class-mailer.php:197
+#: includes/class-mailer.php:198
 msgid "This is your first duty with us – welcome, and thank you for joining in!"
 msgstr "Das ist dein erster Dienst bei uns – herzlich willkommen und danke, dass du mitmachst!"
 
-#: includes/class-mailer.php:199
+#: includes/class-mailer.php:200
 msgid "Your duties so far"
 msgstr "Deine bisherigen Dienste"
 
 #. translators: 1: duty title, 2: how often
-#: includes/class-mailer.php:202
+#: includes/class-mailer.php:203
 #, php-format
 msgid "• %1$s: %2$d×"
 msgstr "• %1$s: %2$d×"
 
 #. translators: %d: total number of duties done
-#: includes/class-mailer.php:206
+#: includes/class-mailer.php:207
 #, php-format
 msgid "Total: %d×"
 msgstr "Insgesamt: %d×"
 
-#: includes/class-mailer.php:209
+#: includes/class-mailer.php:210
 msgid "Thank you for your help – it really makes a difference!"
 msgstr "Danke für deine Hilfe – das macht wirklich einen Unterschied!"
 
@@ -1900,3 +1897,11 @@ msgstr "Wird nie öffentlich angezeigt – nur an die anderen im Dienst weiterge
 #: includes/class-shortcode.php:101
 msgid "Your name, email address and phone number will be shared with everyone on duty that day, so you can get in touch and coordinate."
 msgstr "Dein Name, deine E-Mail-Adresse und Telefonnummer werden an alle weitergegeben, die an dem Tag im Dienst sind, damit ihr euch melden und absprechen könnt."
+
+#: admin/views/settings.php:93
+msgid "Optional. Leave empty to use the WordPress default. Bounces also go to this address."
+msgstr "Optional. Leer lassen, um die WordPress-Voreinstellung zu verwenden. Unzustellbare Mails gehen ebenfalls an diese Adresse."
+
+#: admin/views/settings.php:171
+msgid "Optional. Use an address that can receive mail and is allowed to post to the list (usually a member), otherwise the list may reject the mail and the bounce gets lost. Empty means the general sender email above."
+msgstr "Optional. Verwende eine Adresse, die Mails empfangen kann und an die Liste schreiben darf (meist ein Mitglied), sonst lehnt die Liste die Mail womöglich ab und die Rückmeldung geht verloren. Leer heißt: die allgemeine Absender-E-Mail oben."

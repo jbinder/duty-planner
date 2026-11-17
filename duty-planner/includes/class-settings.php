@@ -29,6 +29,7 @@ class Settings {
 			'list_target'            => 'next',
 			'list_weeks'             => 2,
 			'list_location'          => '',
+			'list_from_email'        => '',
 			'allowlist'              => '',
 			'delete_data'            => 0,
 		) + Mailer::default_templates();
@@ -125,6 +126,8 @@ class Settings {
 
 		$out['list_weeks']    = min( 8, max( 1, absint( $in['list_weeks'] ?? $def['list_weeks'] ) ) );
 		$out['list_location'] = sanitize_text_field( $in['list_location'] ?? '' );
+		$list_from              = sanitize_email( $in['list_from_email'] ?? '' );
+		$out['list_from_email'] = is_email( $list_from ) ? $list_from : '';
 
 		$out['allowlist']   = Allowlist::sanitize( (string) ( $in['allowlist'] ?? '' ) );
 		$out['delete_data'] = empty( $in['delete_data'] ) ? 0 : 1;

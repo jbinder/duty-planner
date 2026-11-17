@@ -90,7 +90,7 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 				<th scope="row"><label for="dp-from-email"><?php esc_html_e( 'Sender email', 'duty-planner' ); ?></label></th>
 				<td>
 					<input type="email" id="dp-from-email" class="regular-text" name="<?php echo esc_attr( $field( 'from_email' ) ); ?>" value="<?php echo esc_attr( $settings['from_email'] ); ?>">
-					<p class="description"><?php esc_html_e( 'Optional. Leave empty to use the WordPress default.', 'duty-planner' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Optional. Leave empty to use the WordPress default. Bounces also go to this address.', 'duty-planner' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -162,6 +162,13 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 				<td>
 					<input type="text" id="dp-list-location" class="regular-text" name="<?php echo esc_attr( $field( 'list_location' ) ); ?>" value="<?php echo esc_attr( $settings['list_location'] ); ?>" placeholder="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
 					<p class="description"><?php esc_html_e( 'Name of the room or place the duties are for, e.g. "Open Space". Used as {location} in the subject; empty means the site title.', 'duty-planner' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="dp-list-from-email"><?php esc_html_e( 'Sender email', 'duty-planner' ); ?></label></th>
+				<td>
+					<input type="email" id="dp-list-from-email" class="regular-text" name="<?php echo esc_attr( $field( 'list_from_email' ) ); ?>" value="<?php echo esc_attr( $settings['list_from_email'] ); ?>" placeholder="<?php echo esc_attr( $settings['from_email'] ); ?>">
+					<p class="description"><?php esc_html_e( 'Optional. Use an address that can receive mail and is allowed to post to the list (usually a member), otherwise the list may reject the mail and the bounce gets lost. Empty means the general sender email above.', 'duty-planner' ); ?></p>
 				</td>
 			</tr>
 			<tr>
