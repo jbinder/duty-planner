@@ -212,6 +212,18 @@ class Mailer {
 		return implode( "\n", $lines );
 	}
 
+	/** The sender address a mail actually goes out with: override, general setting or the WordPress default. */
+	public static function effective_from( string $from_email = '' ): string {
+		$from_email = $from_email ?: (string) Settings::get( 'from_email' );
+		if ( $from_email ) {
+			return $from_email;
+		}
+		// Same default as wp_mail(), including filters from other plugins (e.g. SMTP plugins).
+		$host = strtolower( (string) wp_parse_url( network_home_url(), PHP_URL_HOST ) );
+		$host = 0 === strpos( $host, 'www.' ) ? substr( $host, 4 ) : $host;
+		return (string) apply_filters( 'wp_mail_from', 'wordpress@' . $host );
+	}
+
 	/**
 	 * @param string|string[] $to
 	 * @param string[]        $headers    Extra mail headers.

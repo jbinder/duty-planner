@@ -31,7 +31,7 @@ The plugin lives in [`duty-planner/`](duty-planner/). See [Installation](#instal
 - **Admin screens**:
   - Schedule: fill status, registrants with emails, add/remove people, cancel/restore single dates.
   - Spots.
-  - Settings, including "Send admin alert now" and "Send mailing list mail now" buttons.
+  - Settings, including "Send admin alert now" and "Send mailing list mail now" buttons, and a **test email** to any address, with the same sender the real emails use (sent to the mailing list address, it comes from the mailing list sender, so you can check the list accepts it). A failed send shows the error.
 - Protection for public sign-up: overbooking lock, duplicate check, honeypot, nonce and a per-IP rate limit.
 - Hooks into WordPress privacy export/erase. Uninstall deletes the data only if you opt in.
 
@@ -69,7 +69,7 @@ If you'd rather copy files over SFTP or SSH, put the `duty-planner/` folder into
 
 ### 4. Check email and cron on the live site
 
-- **Email delivery:** many hosts don't send `wp_mail` reliably. Use an SMTP plugin (e.g. WP Mail SMTP), then sign up yourself once to confirm the confirmation email arrives.
+- **Email delivery:** many hosts don't send `wp_mail` reliably. Use an SMTP plugin (e.g. WP Mail SMTP), then send a test email from *Duty Planner → Settings* (bottom of the page) and sign up yourself once to confirm the confirmation email arrives.
 - **Cron:** WP-Cron only fires when someone visits the site. On quiet sites, ask your host to run a real cron job every 5–15 minutes:
 
   ```

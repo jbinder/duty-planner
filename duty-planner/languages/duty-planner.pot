@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Duty Planner 1.9.0\n"
+"Project-Id-Version: Duty Planner 1.11.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/duty-planner\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-17T06:44:31+00:00\n"
+"POT-Creation-Date: 2026-11-17T07:11:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: duty-planner\n"
@@ -143,108 +143,144 @@ msgstr ""
 msgid "There are no duties in %s – nothing sent."
 msgstr ""
 
+#: admin/class-admin.php:316
+msgid "Please enter a valid email address for the test."
+msgstr ""
+
+#. translators: %s: site title
+#: admin/class-admin.php:331
+#, php-format
+msgid "[%s] Test email from the Duty Planner"
+msgstr ""
+
+#. translators: %s: sender address
+#: admin/class-admin.php:333
+#, php-format
+msgid ""
+"This is a test email from the Duty Planner. If you can read it, sending works.\n"
+"\n"
+"Sender: %s"
+msgstr ""
+
+#. translators: 1: recipient, 2: error message
+#: admin/class-admin.php:341
+#, php-format
+msgid "The test email to %1$s could not be sent: %2$s"
+msgstr ""
+
+#. translators: 1: recipient, 2: error message
+#: admin/class-admin.php:341
+msgid "unknown error"
+msgstr ""
+
+#. translators: 1: recipient, 2: sender address
+#: admin/class-admin.php:344
+#, php-format
+msgid "Test email sent to %1$s from %2$s. If it doesn't arrive, check the spam folder and, for a rejection, the sender's inbox."
+msgstr ""
+
 #. translators: %d: interval in days
-#: admin/class-admin.php:327
+#: admin/class-admin.php:364
 msgid "Every day"
 msgstr ""
 
 #. translators: %d: interval in days
-#: admin/class-admin.php:327
+#: admin/class-admin.php:364
 #, php-format
 msgid "Every %d days"
 msgstr ""
 
 #. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:334
+#: admin/class-admin.php:371
 #, php-format
 msgid "Weekly on %1$s"
 msgstr ""
 
 #. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:334
+#: admin/class-admin.php:371
 #, php-format
 msgid "Every %2$d weeks on %1$s"
 msgstr ""
 
 #. translators: %s: date
-#: admin/class-admin.php:337
+#: admin/class-admin.php:374
 #, php-format
 msgid "from %s"
 msgstr ""
 
 #. translators: %s: date
-#: admin/class-admin.php:340
+#: admin/class-admin.php:377
 #, php-format
 msgid "until %s"
 msgstr ""
 
-#: admin/class-admin.php:343
+#: admin/class-admin.php:380
 msgid "not on public holidays"
 msgstr ""
 
 #. translators: 1: shortcode, 2: settings link
-#: admin/class-admin.php:360
+#: admin/class-admin.php:397
 #, php-format
 msgid "Public calendar: <strong>no page selected.</strong> Create a page with %1$s and choose it in the <a href=\"%2$s\">settings</a>."
 msgstr ""
 
-#: admin/class-admin.php:370
+#: admin/class-admin.php:407
 msgid "Public calendar:"
 msgstr ""
 
-#: admin/class-admin.php:375
+#: admin/class-admin.php:412
 msgid "Copied!"
 msgstr ""
 
-#: admin/class-admin.php:376
+#: admin/class-admin.php:413
 msgid "Copy link"
 msgstr ""
 
-#: admin/class-admin.php:381
+#: admin/class-admin.php:418
 msgid "The page is not published yet, so visitors cannot open it."
 msgstr ""
 
-#: admin/class-admin.php:383
+#: admin/class-admin.php:420
 msgid "The page is password protected."
 msgstr ""
 
-#: admin/class-admin.php:386
+#: admin/class-admin.php:423
 msgid "The [duty_planner] shortcode was not found on this page. Add it there, e.g. with a Shortcode block, or in Elementor with the Shortcode widget."
 msgstr ""
 
-#: admin/class-admin.php:389
+#: admin/class-admin.php:426
 msgid "Unlisted – only reachable via this link"
 msgstr ""
 
-#: admin/class-admin.php:408
+#: admin/class-admin.php:445
 msgid "Duty Planner calendar (unlisted)"
 msgstr ""
 
-#: admin/class-admin.php:409
+#: admin/class-admin.php:446
 msgid "Duty Planner calendar"
 msgstr ""
 
-#: admin/class-admin.php:416
+#: admin/class-admin.php:453
 #: includes/class-shortcode.php:71
 msgid "Cancelled"
 msgstr ""
 
-#: admin/class-admin.php:419
+#: admin/class-admin.php:456
 #: includes/class-shortcode.php:68
 msgid "Needs people"
 msgstr ""
 
-#: admin/class-admin.php:420
+#: admin/class-admin.php:457
 #: includes/class-shortcode.php:69
 msgid "Places free"
 msgstr ""
 
-#: admin/class-admin.php:421
+#: admin/class-admin.php:458
 #: includes/class-shortcode.php:70
 msgid "Fully booked"
 msgstr ""
 
-#: admin/class-admin.php:445
+#: admin/class-admin.php:482
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -793,6 +829,22 @@ msgstr ""
 #: admin/views/settings.php:297
 #, php-format
 msgid "Sends the overview for %s to the mailing list. Does not affect the weekly schedule."
+msgstr ""
+
+#: admin/views/settings.php:305
+msgid "Test email"
+msgstr ""
+
+#: admin/views/settings.php:309
+msgid "Send to"
+msgstr ""
+
+#: admin/views/settings.php:311
+msgid "Send test email"
+msgstr ""
+
+#: admin/views/settings.php:313
+msgid "Sends a short test email with the saved settings – save your changes first. It uses the same sender as the real emails: sent to the mailing list address, it comes from the mailing list sender, so you can check that the list accepts it."
 msgstr ""
 
 #: admin/views/spot-edit.php:16

@@ -144,103 +144,103 @@ msgid "There are no duties in %s – nothing sent."
 msgstr "Im Zeitraum %s gibt es keine Dienste – nichts gesendet."
 
 #. translators: %d: interval in days
-#: admin/class-admin.php:327
+#: admin/class-admin.php:364
 msgid "Every day"
 msgstr "Täglich"
 
 #. translators: %d: interval in days
-#: admin/class-admin.php:327
+#: admin/class-admin.php:364
 #, php-format
 msgid "Every %d days"
 msgstr "Alle %d Tage"
 
 #. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:334
+#: admin/class-admin.php:371
 #, php-format
 msgid "Weekly on %1$s"
 msgstr "Wöchentlich am %1$s"
 
 #. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:334
+#: admin/class-admin.php:371
 #, php-format
 msgid "Every %2$d weeks on %1$s"
 msgstr "Alle %2$d Wochen am %1$s"
 
 #. translators: %s: date
-#: admin/class-admin.php:337
+#: admin/class-admin.php:374
 #, php-format
 msgid "from %s"
 msgstr "ab %s"
 
 #. translators: %s: date
-#: admin/class-admin.php:340
+#: admin/class-admin.php:377
 #, php-format
 msgid "until %s"
 msgstr "bis %s"
 
 #. translators: 1: shortcode, 2: settings link
-#: admin/class-admin.php:360
+#: admin/class-admin.php:397
 #, php-format
 msgid "Public calendar: <strong>no page selected.</strong> Create a page with %1$s and choose it in the <a href=\"%2$s\">settings</a>."
 msgstr "Öffentlicher Kalender: <strong>keine Seite ausgewählt.</strong> Erstelle eine Seite mit %1$s und wähle sie in den <a href=\"%2$s\">Einstellungen</a> aus."
 
-#: admin/class-admin.php:370
+#: admin/class-admin.php:407
 msgid "Public calendar:"
 msgstr "Öffentlicher Kalender:"
 
-#: admin/class-admin.php:375
+#: admin/class-admin.php:412
 msgid "Copied!"
 msgstr "Kopiert!"
 
-#: admin/class-admin.php:376
+#: admin/class-admin.php:413
 msgid "Copy link"
 msgstr "Link kopieren"
 
-#: admin/class-admin.php:381
+#: admin/class-admin.php:418
 msgid "The page is not published yet, so visitors cannot open it."
 msgstr "Die Seite ist noch nicht veröffentlicht, Besucher können sie also nicht öffnen."
 
-#: admin/class-admin.php:383
+#: admin/class-admin.php:420
 msgid "The page is password protected."
 msgstr "Die Seite ist passwortgeschützt."
 
-#: admin/class-admin.php:386
+#: admin/class-admin.php:423
 msgid "The [duty_planner] shortcode was not found on this page. Add it there, e.g. with a Shortcode block, or in Elementor with the Shortcode widget."
 msgstr "Der Shortcode [duty_planner] wurde auf dieser Seite nicht gefunden. Füge ihn dort ein, z. B. mit einem Shortcode-Block oder in Elementor mit dem Shortcode-Widget."
 
-#: admin/class-admin.php:389
+#: admin/class-admin.php:426
 msgid "Unlisted – only reachable via this link"
 msgstr "Nicht gelistet – nur über diesen Link erreichbar"
 
-#: admin/class-admin.php:408
+#: admin/class-admin.php:445
 msgid "Duty Planner calendar (unlisted)"
 msgstr "Dienstplaner-Kalender (nicht gelistet)"
 
-#: admin/class-admin.php:409
+#: admin/class-admin.php:446
 msgid "Duty Planner calendar"
 msgstr "Dienstplaner-Kalender"
 
-#: admin/class-admin.php:416
+#: admin/class-admin.php:453
 #: includes/class-shortcode.php:71
 msgid "Cancelled"
 msgstr "Abgesagt"
 
-#: admin/class-admin.php:419
+#: admin/class-admin.php:456
 #: includes/class-shortcode.php:68
 msgid "Needs people"
 msgstr "Leute gesucht"
 
-#: admin/class-admin.php:420
+#: admin/class-admin.php:457
 #: includes/class-shortcode.php:69
 msgid "Places free"
 msgstr "Plätze frei"
 
-#: admin/class-admin.php:421
+#: admin/class-admin.php:458
 #: includes/class-shortcode.php:70
 msgid "Fully booked"
 msgstr "Ausgebucht"
 
-#: admin/class-admin.php:445
+#: admin/class-admin.php:482
 msgid "You are not allowed to do this."
 msgstr "Dazu bist du nicht berechtigt."
 
@@ -1738,7 +1738,7 @@ msgstr "Gib die E-Mail-Adresse ein, mit der du dich angemeldet hast. Wir schicke
 msgid "Send me my links"
 msgstr "Links zuschicken"
 
-#: admin/class-admin.php:343
+#: admin/class-admin.php:380
 msgid "not on public holidays"
 msgstr "nicht an Feiertagen"
 
@@ -1905,3 +1905,58 @@ msgstr "Optional. Leer lassen, um die WordPress-Voreinstellung zu verwenden. Unz
 #: admin/views/settings.php:171
 msgid "Optional. Use an address that can receive mail and is allowed to post to the list (usually a member), otherwise the list may reject the mail and the bounce gets lost. Empty means the general sender email above."
 msgstr "Optional. Verwende eine Adresse, die Mails empfangen kann und an die Liste schreiben darf (meist ein Mitglied), sonst lehnt die Liste die Mail womöglich ab und die Rückmeldung geht verloren. Leer heißt: die allgemeine Absender-E-Mail oben."
+
+#: admin/class-admin.php:316
+msgid "Please enter a valid email address for the test."
+msgstr "Bitte gib eine gültige E-Mail-Adresse für den Test ein."
+
+#. translators: %s: site title
+#: admin/class-admin.php:331
+#, php-format
+msgid "[%s] Test email from the Duty Planner"
+msgstr "[%s] Test-E-Mail vom Dienstplaner"
+
+#. translators: %s: sender address
+#: admin/class-admin.php:333
+#, php-format
+msgid ""
+"This is a test email from the Duty Planner. If you can read it, sending works.\n"
+"\n"
+"Sender: %s"
+msgstr ""
+"Das ist eine Test-E-Mail vom Dienstplaner. Wenn du sie lesen kannst, funktioniert der Versand.\n"
+"\n"
+"Absender: %s"
+
+#. translators: 1: recipient, 2: error message
+#: admin/class-admin.php:341
+#, php-format
+msgid "The test email to %1$s could not be sent: %2$s"
+msgstr "Die Test-E-Mail an %1$s konnte nicht gesendet werden: %2$s"
+
+#. translators: 1: recipient, 2: error message
+#: admin/class-admin.php:341
+msgid "unknown error"
+msgstr "unbekannter Fehler"
+
+#. translators: 1: recipient, 2: sender address
+#: admin/class-admin.php:344
+#, php-format
+msgid "Test email sent to %1$s from %2$s. If it doesn't arrive, check the spam folder and, for a rejection, the sender's inbox."
+msgstr "Test-E-Mail an %1$s von %2$s gesendet. Kommt sie nicht an, schau in den Spam-Ordner und, falls sie abgelehnt wurde, ins Postfach des Absenders."
+
+#: admin/views/settings.php:305
+msgid "Test email"
+msgstr "Test-E-Mail"
+
+#: admin/views/settings.php:309
+msgid "Send to"
+msgstr "Senden an"
+
+#: admin/views/settings.php:311
+msgid "Send test email"
+msgstr "Test-E-Mail senden"
+
+#: admin/views/settings.php:313
+msgid "Sends a short test email with the saved settings – save your changes first. It uses the same sender as the real emails: sent to the mailing list address, it comes from the mailing list sender, so you can check that the list accepts it."
+msgstr "Sendet eine kurze Test-E-Mail mit den gespeicherten Einstellungen – speichere Änderungen also vorher. Sie verwendet denselben Absender wie die echten E-Mails: An die Mailingliste geschickt, kommt sie vom Absender der Mailingliste, so siehst du, ob die Liste sie annimmt."

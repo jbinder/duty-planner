@@ -17,7 +17,7 @@ class Admin {
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 		add_filter( 'display_post_states', array( self::class, 'post_states' ), 10, 2 );
 
-		foreach ( array( 'save_spot', 'delete_spot', 'add_registration', 'remove_registration', 'skip', 'unskip', 'test_alert', 'test_list' ) as $action ) {
+		foreach ( array( 'save_spot', 'delete_spot', 'add_registration', 'remove_registration', 'skip', 'unskip', 'test_alert', 'test_list', 'test_mail' ) as $action ) {
 			add_action( "admin_post_dutyplan_{$action}", array( self::class, "handle_{$action}" ) );
 		}
 	}
@@ -305,6 +305,43 @@ class Admin {
 		}
 		/* translators: %s: period */
 		self::redirect( $back, 'success', sprintf( __( 'There are no duties in %s – nothing sent.', 'duty-planner' ), $period ) );
+	}
+
+	/** Sends a short test email, so admins can check delivery and the sender address. */
+	public static function handle_test_mail() {
+		self::verify( 'dutyplan_test_mail' );
+		$back = self::url( 'dutyplan-settings' );
+		$to   = sanitize_email( wp_unslash( $_POST['to'] ?? '' ) );
+		if ( ! is_email( $to ) ) {
+			self::redirect( $back, 'error', __( 'Please enter a valid email address for the test.', 'duty-planner' ) );
+		}
+		// Same sender the plugin uses for real: the mailing list's own sender for list addresses.
+		$is_list = in_array( strtolower( $to ), array_map( 'strtolower', Settings::list_recipients() ), true );
+		$from    = $is_list ? (string) Settings::get( 'list_from_email' ) : '';
+		$used = Mailer::effective_from( $from );
+
+		$error = '';
+		$catch = static function ( $wp_error ) use ( &$error ) {
+			$error = $wp_error->get_error_message();
+		};
+		add_action( 'wp_mail_failed', $catch );
+		$sent = Mailer::send(
+			$to,
+			/* translators: %s: site title */
+			sprintf( __( '[%s] Test email from the Duty Planner', 'duty-planner' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+			/* translators: %s: sender address */
+			sprintf( __( "This is a test email from the Duty Planner. If you can read it, sending works.\n\nSender: %s", 'duty-planner' ), $used ),
+			array(),
+			$from
+		);
+		remove_action( 'wp_mail_failed', $catch );
+
+		if ( ! $sent ) {
+			/* translators: 1: recipient, 2: error message */
+			self::redirect( $back, 'error', sprintf( __( 'The test email to %1$s could not be sent: %2$s', 'duty-planner' ), $to, $error ?: __( 'unknown error', 'duty-planner' ) ) );
+		}
+		/* translators: 1: recipient, 2: sender address */
+		self::redirect( $back, 'success', sprintf( __( 'Test email sent to %1$s from %2$s. If it doesn\'t arrive, check the spam folder and, for a rejection, the sender\'s inbox.', 'duty-planner' ), $to, $used ) );
 	}
 
 	/* --------------------------------------------------------------- Helpers */

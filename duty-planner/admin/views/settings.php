@@ -301,4 +301,15 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 			</span>
 		</p>
 	</form>
+
+	<h2><?php esc_html_e( 'Test email', 'duty-planner' ); ?></h2>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php Admin::form_fields( 'dutyplan_test_mail' ); ?>
+		<p>
+			<label for="dp-test-to"><?php esc_html_e( 'Send to', 'duty-planner' ); ?></label>
+			<input type="email" id="dp-test-to" class="regular-text" name="to" required value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>">
+			<button class="button"><?php esc_html_e( 'Send test email', 'duty-planner' ); ?></button>
+		</p>
+		<p class="description"><?php esc_html_e( 'Sends a short test email with the saved settings – save your changes first. It uses the same sender as the real emails: sent to the mailing list address, it comes from the mailing list sender, so you can check that the list accepts it.', 'duty-planner' ); ?></p>
+	</form>
 </div>
