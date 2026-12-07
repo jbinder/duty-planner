@@ -1,27 +1,27 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Language-Team: German\n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-07T06:14:30+00:00\n"
+"POT-Creation-Date: 2026-10-18T15:53:29+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Duty Planner 1.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/duty-planner\n"
-"Last-Translator: \n"
-"Language-Team: German\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-18T15:53:29+00:00\n"
-"PO-Revision-Date: 2026-10-03 07:00+0200\n"
-"Language: de_DE\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: duty-planner\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: duty-planner.php
+#: duty-planner.php:3
 #: admin/class-admin.php:26
 msgid "Duty Planner"
 msgstr "Dienstplaner"
 
 #. Description of the plugin
-#: duty-planner.php
+#: duty-planner.php:4
 msgid "Plan recurring duties (\"spots\"), let people sign up, send reminders and alert admins about duties that still need people."
 msgstr "Plane wiederkehrende Dienste, lass Leute sich eintragen, verschicke Erinnerungen und benachrichtige Admins über Dienste, für die noch Leute fehlen."
 
@@ -143,104 +143,150 @@ msgstr "Mail an die Mailingliste für %1$s gesendet: %2$d Dienste brauchen noch 
 msgid "There are no duties in %s – nothing sent."
 msgstr "Im Zeitraum %s gibt es keine Dienste – nichts gesendet."
 
+#: admin/class-admin.php:316
+msgid "Please enter a valid email address for the test."
+msgstr "Bitte gib eine gültige E-Mail-Adresse für den Test ein."
+
+#: admin/class-admin.php:320
+msgid "Test emails are never sent to the mailing list. Please use your own address."
+msgstr "Test-E-Mails gehen nie an die Mailingliste. Bitte nimm deine eigene Adresse."
+
+#. translators: %s: site title
+#: admin/class-admin.php:333
+#, php-format
+msgid "[%s] Test email from the Duty Planner"
+msgstr "[%s] Test-E-Mail vom Dienstplaner"
+
+#. translators: 1: sender address, 2: how it was sent, e.g. "the SMTP server smtp.example.org:587"
+#: admin/class-admin.php:335
+#, php-format
+msgid ""
+"This is a test email from the Duty Planner. If you can read it, sending works.\n"
+"\n"
+"Sender: %1$s\n"
+"Sent through: %2$s"
+msgstr ""
+"Das ist eine Test-E-Mail vom Dienstplaner. Wenn du sie lesen kannst, funktioniert der Versand.\n"
+"\n"
+"Absender: %1$s\n"
+"Gesendet über: %2$s"
+
+#. translators: 1: recipient, 2: how it was sent, 3: error message
+#: admin/class-admin.php:342
+#, php-format
+msgid "The test email to %1$s through %2$s could not be sent: %3$s"
+msgstr "Die Test-E-Mail an %1$s über %2$s konnte nicht gesendet werden: %3$s"
+
+#: admin/class-admin.php:342
+msgid "unknown error"
+msgstr "unbekannter Fehler"
+
+#. translators: 1: recipient, 2: sender address, 3: how it was sent
+#: admin/class-admin.php:345
+#, php-format
+msgid "Test email sent to %1$s from %2$s through %3$s. If it doesn't arrive, check the spam folder and, for a rejection, the sender's inbox."
+msgstr "Test-E-Mail an %1$s von %2$s über %3$s gesendet. Kommt sie nicht an, schau in den Spam-Ordner und, falls sie abgelehnt wurde, ins Postfach des Absenders."
+
 #. translators: %d: interval in days
-#: admin/class-admin.php:364
+#: admin/class-admin.php:365
 msgid "Every day"
 msgstr "Täglich"
 
-#. translators: %d: interval in days
-#: admin/class-admin.php:364
+#: admin/class-admin.php:365
 #, php-format
 msgid "Every %d days"
 msgstr "Alle %d Tage"
 
 #. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:371
+#: admin/class-admin.php:372
 #, php-format
 msgid "Weekly on %1$s"
 msgstr "Wöchentlich am %1$s"
 
-#. translators: 1: weekdays, 2: interval in weeks
-#: admin/class-admin.php:371
+#: admin/class-admin.php:372
 #, php-format
 msgid "Every %2$d weeks on %1$s"
 msgstr "Alle %2$d Wochen am %1$s"
 
 #. translators: %s: date
-#: admin/class-admin.php:374
+#: admin/class-admin.php:375
 #, php-format
 msgid "from %s"
 msgstr "ab %s"
 
 #. translators: %s: date
-#: admin/class-admin.php:377
+#: admin/class-admin.php:378
 #, php-format
 msgid "until %s"
 msgstr "bis %s"
 
+#: admin/class-admin.php:381
+msgid "not on public holidays"
+msgstr "nicht an Feiertagen"
+
 #. translators: 1: shortcode, 2: settings link
-#: admin/class-admin.php:397
+#: admin/class-admin.php:398
 #, php-format
 msgid "Public calendar: <strong>no page selected.</strong> Create a page with %1$s and choose it in the <a href=\"%2$s\">settings</a>."
 msgstr "Öffentlicher Kalender: <strong>keine Seite ausgewählt.</strong> Erstelle eine Seite mit %1$s und wähle sie in den <a href=\"%2$s\">Einstellungen</a> aus."
 
-#: admin/class-admin.php:407
+#: admin/class-admin.php:408
 msgid "Public calendar:"
 msgstr "Öffentlicher Kalender:"
 
-#: admin/class-admin.php:412
+#: admin/class-admin.php:413
 msgid "Copied!"
 msgstr "Kopiert!"
 
-#: admin/class-admin.php:413
+#: admin/class-admin.php:414
 msgid "Copy link"
 msgstr "Link kopieren"
 
-#: admin/class-admin.php:418
+#: admin/class-admin.php:419
 msgid "The page is not published yet, so visitors cannot open it."
 msgstr "Die Seite ist noch nicht veröffentlicht, Besucher können sie also nicht öffnen."
 
-#: admin/class-admin.php:420
+#: admin/class-admin.php:421
 msgid "The page is password protected."
 msgstr "Die Seite ist passwortgeschützt."
 
-#: admin/class-admin.php:423
+#: admin/class-admin.php:424
 msgid "The [duty_planner] shortcode was not found on this page. Add it there, e.g. with a Shortcode block, or in Elementor with the Shortcode widget."
 msgstr "Der Shortcode [duty_planner] wurde auf dieser Seite nicht gefunden. Füge ihn dort ein, z. B. mit einem Shortcode-Block oder in Elementor mit dem Shortcode-Widget."
 
-#: admin/class-admin.php:426
+#: admin/class-admin.php:427
 msgid "Unlisted – only reachable via this link"
 msgstr "Nicht gelistet – nur über diesen Link erreichbar"
 
-#: admin/class-admin.php:445
+#: admin/class-admin.php:446
 msgid "Duty Planner calendar (unlisted)"
 msgstr "Dienstplaner-Kalender (nicht gelistet)"
 
-#: admin/class-admin.php:446
+#: admin/class-admin.php:447
 msgid "Duty Planner calendar"
 msgstr "Dienstplaner-Kalender"
 
-#: admin/class-admin.php:453
+#: admin/class-admin.php:454
 #: includes/class-shortcode.php:71
 msgid "Cancelled"
 msgstr "Abgesagt"
 
-#: admin/class-admin.php:456
+#: admin/class-admin.php:457
 #: includes/class-shortcode.php:68
 msgid "Needs people"
 msgstr "Leute gesucht"
 
-#: admin/class-admin.php:457
+#: admin/class-admin.php:458
 #: includes/class-shortcode.php:69
 msgid "Places free"
 msgstr "Plätze frei"
 
-#: admin/class-admin.php:458
+#: admin/class-admin.php:459
 #: includes/class-shortcode.php:70
 msgid "Fully booked"
 msgstr "Ausgebucht"
 
-#: admin/class-admin.php:482
+#: admin/class-admin.php:483
 msgid "You are not allowed to do this."
 msgstr "Dazu bist du nicht berechtigt."
 
@@ -254,8 +300,8 @@ msgid "Recurrence"
 msgstr "Wiederholung"
 
 #: admin/class-spots-list-table.php:29
-#: admin/views/settings.php:136
-#: admin/views/settings.php:183
+#: admin/views/settings.php:194
+#: admin/views/settings.php:241
 #: admin/views/spot-edit.php:109
 #: includes/class-shortcode.php:78
 msgid "Time"
@@ -415,7 +461,7 @@ msgid "Duty"
 msgstr "Dienst"
 
 #: admin/views/schedule.php:67
-#: admin/views/settings.php:248
+#: admin/views/settings.php:306
 #: admin/views/spot-edit.php:55
 msgid "Status"
 msgstr "Status"
@@ -460,6 +506,11 @@ msgstr "Name"
 msgid "Email"
 msgstr "E-Mail"
 
+#: admin/views/schedule.php:138
+#: includes/class-privacy.php:46
+msgid "Phone"
+msgstr "Telefon"
+
 #: admin/views/schedule.php:143
 msgid "Send confirmation"
 msgstr "Bestätigung senden"
@@ -495,6 +546,10 @@ msgstr "Termin vom Admin abgesagt"
 #: admin/views/settings.php:23
 msgid "Overview of registrations (requested from the calendar)"
 msgstr "Übersicht der Anmeldungen (im Kalender angefordert)"
+
+#: admin/views/settings.php:24
+msgid "Contact list for everyone on duty"
+msgstr "Kontaktliste für alle im Dienst"
 
 #: admin/views/settings.php:25
 msgid "Admin alert: duties need people"
@@ -559,220 +614,322 @@ msgid "Sender name"
 msgstr "Absendername"
 
 #: admin/views/settings.php:90
-#: admin/views/settings.php:168
+#: admin/views/settings.php:226
 msgid "Sender email"
 msgstr "Absender-E-Mail"
 
+#: admin/views/settings.php:93
+msgid "Optional. Leave empty to use the WordPress default. Bounces also go to this address."
+msgstr "Optional. Leer lassen, um die WordPress-Voreinstellung zu verwenden. Unzustellbare Mails gehen ebenfalls an diese Adresse."
+
 #: admin/views/settings.php:98
+msgid "Mail server"
+msgstr "Mailserver"
+
+#: admin/views/settings.php:99
+msgid "Optional. Sends the Duty Planner emails through their own SMTP server. All other emails of the site stay as they are. When this is off, the Duty Planner emails go out like every other email of the site (including any SMTP plugin)."
+msgstr "Optional. Verschickt die E-Mails des Dienstplaners über einen eigenen SMTP-Server. Alle anderen E-Mails der Website bleiben, wie sie sind. Ist das aus, gehen die E-Mails des Dienstplaners wie alle anderen E-Mails der Website hinaus (auch über ein SMTP-Plugin)."
+
+#: admin/views/settings.php:102
+msgid "Own mail server"
+msgstr "Eigener Mailserver"
+
+#: admin/views/settings.php:104
+msgid "Send the Duty Planner emails through this SMTP server"
+msgstr "E-Mails des Dienstplaners über diesen SMTP-Server senden"
+
+#: admin/views/settings.php:108
+msgid "SMTP host"
+msgstr "SMTP-Server"
+
+#: admin/views/settings.php:112
+msgid "Port and encryption"
+msgstr "Port und Verschlüsselung"
+
+#: admin/views/settings.php:115
+msgid "Encryption"
+msgstr "Verschlüsselung"
+
+#: admin/views/settings.php:116
+msgid "STARTTLS (usually port 587)"
+msgstr "STARTTLS (meist Port 587)"
+
+#: admin/views/settings.php:117
+msgid "SSL/TLS (usually port 465)"
+msgstr "SSL/TLS (meist Port 465)"
+
+#: admin/views/settings.php:118
+msgid "None (not recommended)"
+msgstr "Keine (nicht empfohlen)"
+
+#: admin/views/settings.php:123
+msgid "Username"
+msgstr "Benutzername"
+
+#: admin/views/settings.php:126
+msgid "Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – set it as the sender email above."
+msgstr "Leer lassen, wenn der Server keine Anmeldung braucht. Viele Server akzeptieren nur die Absender-E-Mail, die zu dieser Anmeldung gehört – trag sie oben als Absender-E-Mail ein."
+
+#: admin/views/settings.php:130
+msgid "Password"
+msgstr "Passwort"
+
+#: admin/views/settings.php:133
+msgid "Set in wp-config.php (DUTYPLAN_SMTP_PASSWORD)."
+msgstr "In der wp-config.php festgelegt (DUTYPLAN_SMTP_PASSWORD)."
+
+#: admin/views/settings.php:136
+msgid "Saved – leave empty to keep it"
+msgstr "Gespeichert – leer lassen, um es zu behalten"
+
+#: admin/views/settings.php:138
+msgid "The saved password can no longer be read (the security keys in wp-config.php have changed). Please enter it again."
+msgstr "Das gespeicherte Passwort kann nicht mehr gelesen werden (die Sicherheitsschlüssel in der wp-config.php haben sich geändert). Bitte gib es noch einmal ein."
+
+#: admin/views/settings.php:140
+msgid "Stored encrypted and never shown again. Alternatively, define DUTYPLAN_SMTP_PASSWORD in wp-config.php."
+msgstr "Wird verschlüsselt gespeichert und nie wieder angezeigt. Alternativ kannst du DUTYPLAN_SMTP_PASSWORD in der wp-config.php festlegen."
+
+#: admin/views/settings.php:145
+msgid "Test"
+msgstr "Test"
+
+#: admin/views/settings.php:148
+#: admin/views/settings.php:371
+msgid "Send to"
+msgstr "Senden an"
+
+#: admin/views/settings.php:150
+#: admin/views/settings.php:373
+msgid "Send test email"
+msgstr "Test-E-Mail senden"
+
+#: admin/views/settings.php:151
+msgid "Sends a short test email with the saved settings – save your changes first. The result shows whether it went through this server. Test emails never go to the mailing list."
+msgstr "Sendet eine kurze Test-E-Mail mit den gespeicherten Einstellungen – speichere deine Änderungen also zuerst. Das Ergebnis zeigt, ob sie über diesen Server ging. Test-E-Mails gehen nie an die Mailingliste."
+
+#: admin/views/settings.php:156
 msgid "Reminders"
 msgstr "Erinnerungen"
 
-#: admin/views/settings.php:101
+#: admin/views/settings.php:159
 msgid "Default reminder for new spots"
 msgstr "Standard-Erinnerung für neue Dienste"
 
-#: admin/views/settings.php:104
+#: admin/views/settings.php:162
 #: admin/views/spot-edit.php:200
 msgid "hours before the start"
 msgstr "Stunden vor Beginn"
 
-#: admin/views/settings.php:105
+#: admin/views/settings.php:163
 msgid "Each spot has its own reminder setting; this is only the preset for new spots."
 msgstr "Jeder Dienst hat seine eigene Erinnerungseinstellung; dies ist nur die Vorgabe für neue Dienste."
 
-#: admin/views/settings.php:109
+#: admin/views/settings.php:167
 msgid "All-day reference time"
 msgstr "Bezugszeit für ganztägige Dienste"
 
-#: admin/views/settings.php:112
+#: admin/views/settings.php:170
 msgid "Reminders for all-day spots are counted back from this time on the day of the duty."
 msgstr "Erinnerungen für ganztägige Dienste werden ab dieser Uhrzeit am Tag des Dienstes zurückgerechnet."
 
-#: admin/views/settings.php:117
+#: admin/views/settings.php:175
 msgid "Admin alert"
 msgstr "Admin-Hinweis"
 
-#: admin/views/settings.php:118
+#: admin/views/settings.php:176
 msgid "Once a week, the recipients get a summary of all duties that have not reached their minimum number of people. No email is sent when everything is covered."
 msgstr "Einmal pro Woche bekommen die Empfänger eine Übersicht aller Dienste, die ihre Mindestzahl an Personen noch nicht erreicht haben. Ist alles besetzt, wird keine E-Mail verschickt."
 
-#: admin/views/settings.php:121
+#: admin/views/settings.php:179
 msgid "Recipients"
 msgstr "Empfänger"
 
-#: admin/views/settings.php:124
+#: admin/views/settings.php:182
 msgid "One email address per line. Leave empty to disable the alert."
 msgstr "Eine E-Mail-Adresse pro Zeile. Leer lassen, um den Hinweis abzuschalten."
 
-#: admin/views/settings.php:128
-#: admin/views/settings.php:175
+#: admin/views/settings.php:186
+#: admin/views/settings.php:233
 msgid "Send on"
 msgstr "Senden am"
 
-#: admin/views/settings.php:135
-#: admin/views/settings.php:182
+#: admin/views/settings.php:193
+#: admin/views/settings.php:240
 msgid "at"
 msgstr "um"
 
-#: admin/views/settings.php:140
+#: admin/views/settings.php:198
 msgid "Check"
 msgstr "Prüfen"
 
-#: admin/views/settings.php:143
+#: admin/views/settings.php:201
 msgid "the following week (Mon–Sun)"
 msgstr "die folgende Woche (Mo–So)"
 
-#: admin/views/settings.php:144
+#: admin/views/settings.php:202
 msgid "the rest of the current week"
 msgstr "den Rest der aktuellen Woche"
 
-#: admin/views/settings.php:150
+#: admin/views/settings.php:208
 msgid "Weekly mail to the mailing list"
 msgstr "Wöchentliche Mail an die Mailingliste"
 
-#: admin/views/settings.php:151
+#: admin/views/settings.php:209
 msgid "Once a week, everyone on the mailing list gets an overview of the duties: those that still need people, with a request to jump in, and those already covered, with a thank-you to the people who signed up. Only their first names are included."
 msgstr "Einmal pro Woche bekommen alle auf der Mailingliste eine Übersicht der Dienste: die, die noch Leute brauchen, mit der Bitte einzuspringen, und die schon besetzten, mit einem Dankeschön an die Eingetragenen. Dabei werden nur deren Vornamen genannt."
 
-#: admin/views/settings.php:154
+#: admin/views/settings.php:212
 msgid "Mailing list"
 msgstr "Mailingliste"
 
-#: admin/views/settings.php:157
+#: admin/views/settings.php:215
 msgid "The address of the mailing list (or several, one per line). Leave empty to turn this mail off."
 msgstr "Die Adresse der Mailingliste (oder mehrere, eine pro Zeile). Leer lassen, um diese Mail abzuschalten."
 
-#: admin/views/settings.php:161
+#: admin/views/settings.php:219
 #: admin/views/spot-edit.php:51
 #: includes/class-mailer.php:66
 #: includes/class-shortcode.php:79
 msgid "Location"
 msgstr "Ort"
 
-#: admin/views/settings.php:164
+#: admin/views/settings.php:222
 msgid "Name of the room or place the duties are for, e.g. \"Open Space\". Used as {location} in the subject; empty means the site title."
 msgstr "Name des Raums oder Orts, für den die Dienste sind, z. B. „Open Space“. Wird im Betreff als {location} verwendet; leer heißt: der Titel der Website."
 
-#: admin/views/settings.php:187
+#: admin/views/settings.php:229
+msgid "Optional. Use an address that can receive mail and is allowed to post to the list (usually a member), otherwise the list may reject the mail and the bounce gets lost. Empty means the general sender email above."
+msgstr "Optional. Verwende eine Adresse, die Mails empfangen kann und an die Liste schreiben darf (meist ein Mitglied), sonst lehnt die Liste die Mail womöglich ab und die Rückmeldung geht verloren. Leer heißt: die allgemeine Absender-E-Mail oben."
+
+#: admin/views/settings.php:245
 msgid "Covers"
 msgstr "Zeitraum"
 
-#: admin/views/settings.php:190
+#: admin/views/settings.php:248
 msgid "weeks, starting"
 msgstr "Wochen, beginnend"
 
-#: admin/views/settings.php:191
+#: admin/views/settings.php:249
 msgid "Start of the period"
 msgstr "Beginn des Zeitraums"
 
-#: admin/views/settings.php:192
+#: admin/views/settings.php:250
 msgid "with the following week (Mon)"
 msgstr "mit der folgenden Woche (Mo)"
 
-#: admin/views/settings.php:193
+#: admin/views/settings.php:251
 msgid "with the rest of the current week"
 msgstr "mit dem Rest der aktuellen Woche"
 
-#: admin/views/settings.php:195
+#: admin/views/settings.php:253
 msgid "The mail still goes out once a week, so with 2 or more weeks each duty shows up in several mails."
 msgstr "Die Mail geht trotzdem einmal pro Woche raus – bei 2 oder mehr Wochen taucht jeder Dienst also in mehreren Mails auf."
 
-#: admin/views/settings.php:200
+#: admin/views/settings.php:258
 msgid "Sign-up allowlist"
 msgstr "Freigabeliste für Anmeldungen"
 
-#: admin/views/settings.php:203
+#: admin/views/settings.php:261
 msgid "Allowed people"
 msgstr "Zugelassene Personen"
 
-#: admin/views/settings.php:206
+#: admin/views/settings.php:264
 msgid "Optional. One email address or @domain per line. If filled, only matching addresses can sign up. Leave empty to allow everyone. Spots with their own allowlist use that instead."
 msgstr "Optional. Eine E-Mail-Adresse oder @domain pro Zeile. Wenn ausgefüllt, können sich nur passende Adressen anmelden. Leer lassen, um alle zuzulassen. Dienste mit eigener Freigabeliste verwenden stattdessen diese."
 
-#: admin/views/settings.php:211
+#: admin/views/settings.php:269
 msgid "Email templates"
 msgstr "E-Mail-Vorlagen"
 
-#: admin/views/settings.php:213
+#: admin/views/settings.php:271
 msgid "Available placeholders"
 msgstr "Verfügbare Platzhalter"
 
-#: admin/views/settings.php:225
+#: admin/views/settings.php:283
 msgid "Subject"
 msgstr "Betreff"
 
-#: admin/views/settings.php:226
+#: admin/views/settings.php:284
 msgid "Body"
 msgstr "Text"
 
-#: admin/views/settings.php:232
+#: admin/views/settings.php:290
 msgid "Empty fields are reset to the default text."
 msgstr "Leere Felder werden auf den Standardtext zurückgesetzt."
 
-#: admin/views/settings.php:236
+#: admin/views/settings.php:294
 msgid "Data"
 msgstr "Daten"
 
-#: admin/views/settings.php:239
+#: admin/views/settings.php:297
 msgid "Uninstall"
 msgstr "Deinstallation"
 
-#: admin/views/settings.php:240
+#: admin/views/settings.php:298
 msgid "Delete all spots, registrations and settings when the plugin is deleted"
 msgstr "Alle Dienste, Anmeldungen und Einstellungen löschen, wenn das Plugin gelöscht wird"
 
-#: admin/views/settings.php:244
+#: admin/views/settings.php:302
 msgid "Save Changes"
 msgstr "Änderungen speichern"
 
-#: admin/views/settings.php:251
+#: admin/views/settings.php:309
 msgid "Next background check:"
 msgstr "Nächste Hintergrundprüfung:"
 
-#: admin/views/settings.php:252
+#: admin/views/settings.php:310
 msgid "not scheduled"
 msgstr "nicht geplant"
 
-#: admin/views/settings.php:253
+#: admin/views/settings.php:311
 msgid "(runs every 15 minutes via WP-Cron; on low-traffic sites set up a real cron job calling wp-cron.php)"
 msgstr "(läuft alle 15 Minuten über WP-Cron; richte auf Websites mit wenig Besuchern einen echten Cronjob ein, der wp-cron.php aufruft)"
 
-#: admin/views/settings.php:256
+#: admin/views/settings.php:314
 msgid "Alert this week:"
 msgstr "Hinweis diese Woche:"
 
-#: admin/views/settings.php:259
-#: admin/views/settings.php:267
+#: admin/views/settings.php:317
+#: admin/views/settings.php:325
 msgid "(already done)"
 msgstr "(bereits erledigt)"
 
-#: admin/views/settings.php:263
+#: admin/views/settings.php:321
 msgid "Mailing list mail this week:"
 msgstr "Mail an die Mailingliste diese Woche:"
 
-#: admin/views/settings.php:270
+#: admin/views/settings.php:328
 msgid "off (no mailing list address)"
 msgstr "aus (keine Adresse der Mailingliste)"
 
-#: admin/views/settings.php:277
+#: admin/views/settings.php:335
 msgid "Send admin alert now"
 msgstr "Admin-Hinweis jetzt senden"
 
 #. translators: %s: period
-#: admin/views/settings.php:282
+#: admin/views/settings.php:340
 #, php-format
 msgid "Checks %s and emails the recipients if any duty is understaffed. Does not affect the weekly schedule."
 msgstr "Prüft den Zeitraum %s und benachrichtigt die Empfänger per E-Mail, falls ein Dienst unterbesetzt ist. Der wöchentliche Versand bleibt davon unberührt."
 
-#: admin/views/settings.php:292
+#: admin/views/settings.php:350
 msgid "Send mailing list mail now"
 msgstr "Mail an die Mailingliste jetzt senden"
 
 #. translators: %s: period
-#: admin/views/settings.php:297
+#: admin/views/settings.php:355
 #, php-format
 msgid "Sends the overview for %s to the mailing list. Does not affect the weekly schedule."
 msgstr "Sendet die Übersicht für %s an die Mailingliste. Ändert nichts am wöchentlichen Versand."
+
+#: admin/views/settings.php:367
+msgid "Test email"
+msgstr "Test-E-Mail"
+
+#: admin/views/settings.php:375
+msgid "Sends a short test email with the saved settings – save your changes first. It uses the same sender and mail server as the real emails. Test emails never go to the mailing list."
+msgstr "Sendet eine kurze Test-E-Mail mit den gespeicherten Einstellungen – speichere deine Änderungen also zuerst. Sie nutzt denselben Absender und Mailserver wie die echten E-Mails. Test-E-Mails gehen nie an die Mailingliste."
 
 #: admin/views/spot-edit.php:16
 msgid "Edit spot"
@@ -834,6 +991,18 @@ msgstr "Endet am"
 msgid "Optional. Leave empty to repeat indefinitely."
 msgstr "Optional. Leer lassen, um unbegrenzt zu wiederholen."
 
+#: admin/views/spot-edit.php:102
+msgid "Public holidays"
+msgstr "Feiertage"
+
+#: admin/views/spot-edit.php:104
+msgid "Skip Austrian public holidays"
+msgstr "Österreichische Feiertage auslassen"
+
+#: admin/views/spot-edit.php:105
+msgid "No duty on statutory public holidays in Austria (e.g. Easter Monday, National Day, Christmas)."
+msgstr "Kein Dienst an gesetzlichen Feiertagen in Österreich (z. B. Ostermontag, Nationalfeiertag, Weihnachten)."
+
 #: admin/views/spot-edit.php:110
 msgid "All day (no specific time)"
 msgstr "Ganztägig (keine feste Uhrzeit)"
@@ -886,6 +1055,62 @@ msgstr "z. B. Was bringst du mit?"
 msgid "Optional. If you enter a label, people can add a short note when signing up (optional for them). Notes are shown publicly next to their name in the calendar. Leave empty to hide the field."
 msgstr "Optional. Wenn du eine Beschriftung eingibst, können Leute bei der Anmeldung eine kurze Notiz hinterlassen (freiwillig). Notizen werden öffentlich neben ihrem Namen im Kalender angezeigt. Leer lassen, um das Feld auszublenden."
 
+#: admin/views/spot-edit.php:158
+msgid "Contact list"
+msgstr "Kontaktliste"
+
+#: admin/views/spot-edit.php:159
+msgid "Optional. Everyone on duty gets an email with the names, email addresses and phone numbers of the others, so they can coordinate. Once the first list is out, everyone gets an updated one whenever someone joins or cancels. The sign-up form then tells people that their details are shared."
+msgstr "Optional. Alle im Dienst bekommen eine E-Mail mit Namen, E-Mail-Adressen und Telefonnummern der anderen, damit sie sich absprechen können. Nach der ersten Liste bekommen alle eine aktualisierte, sobald sich jemand an- oder abmeldet. Das Anmeldeformular weist dann darauf hin, dass die Angaben weitergegeben werden."
+
+#: admin/views/spot-edit.php:162
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: admin/views/spot-edit.php:165
+msgid "Don't ask"
+msgstr "Nicht abfragen"
+
+#: admin/views/spot-edit.php:166
+msgid "Optional"
+msgstr "Optional"
+
+#: admin/views/spot-edit.php:167
+msgid "Required"
+msgstr "Pflichtfeld"
+
+#: admin/views/spot-edit.php:169
+msgid "Asked for in the sign-up form. Never shown publicly; only in the contact list and on the admin schedule."
+msgstr "Wird im Anmeldeformular abgefragt. Nie öffentlich sichtbar, nur in der Kontaktliste und im Admin-Dienstplan."
+
+#: admin/views/spot-edit.php:173
+msgid "Send the list"
+msgstr "Liste senden"
+
+#: admin/views/spot-edit.php:178
+msgid "days before the duty"
+msgstr "Tage vor dem Dienst"
+
+#: admin/views/spot-edit.php:180
+msgid "Leave empty to not send it ahead of time. 0 = on the day itself."
+msgstr "Leer lassen, um sie nicht vorab zu senden. 0 = am Tag selbst."
+
+#: admin/views/spot-edit.php:181
+msgid "as soon as the minimum number of people has signed up"
+msgstr "sobald sich die Mindestanzahl an Personen angemeldet hat"
+
+#: admin/views/spot-edit.php:186
+msgid "Contact group"
+msgstr "Kontaktgruppe"
+
+#: admin/views/spot-edit.php:188
+msgid "e.g. open-space"
+msgstr "z. B. open-space"
+
+#: admin/views/spot-edit.php:189
+msgid "Optional. Spots with the same group name share one contact list per day: everyone on any of them that day gets the details of all the others. Leave empty for a list of this spot only."
+msgstr "Optional. Dienste mit demselben Gruppennamen teilen sich eine Kontaktliste pro Tag: Alle, die an diesem Tag bei einem davon eingetragen sind, bekommen die Angaben aller anderen. Leer lassen für eine Liste nur dieses Dienstes."
+
 #: admin/views/spot-edit.php:194
 msgid "Notifications"
 msgstr "Benachrichtigungen"
@@ -909,6 +1134,22 @@ msgstr "Dienst anlegen"
 #, php-format
 msgid "Spots are recurring duties. Show the public calendar on any page with the shortcode %s."
 msgstr "Dienste sind wiederkehrende Aufgaben. Zeige den öffentlichen Kalender auf einer beliebigen Seite mit dem Shortcode %s an."
+
+#. translators: %s: names
+#: includes/class-contacts.php:133
+#, php-format
+msgid "New: %s."
+msgstr "Neu dabei: %s."
+
+#. translators: %s: names
+#: includes/class-contacts.php:137
+#, php-format
+msgid "No longer on duty: %s."
+msgstr "Nicht mehr dabei: %s."
+
+#: includes/class-contacts.php:139
+msgid "The list has changed since our last email."
+msgstr "Die Liste hat sich seit unserer letzten E-Mail geändert."
 
 #. translators: PHP date format for dates, see https://www.php.net/manual/datetime.format.php
 #: includes/class-i18n.php:142
@@ -1235,6 +1476,32 @@ msgstr ""
 "\n"
 "Falls du diese E-Mail nicht angefordert hast, kannst du sie einfach ignorieren."
 
+#: includes/class-mailer.php:41
+msgid "Who is on duty: {spot} on {date}"
+msgstr "Wer ist dabei: {spot} am {date}"
+
+#: includes/class-mailer.php:42
+msgid ""
+"Hello everyone,\n"
+"\n"
+"thank you for signing up! Here is everyone on duty on {date}, so you can get in touch with each other and sort out any open questions. Replying to this email reaches all of you.\n"
+"\n"
+"{update}\n"
+"\n"
+"{contacts}\n"
+"\n"
+"Calendar: {calendar_url}"
+msgstr ""
+"Hallo zusammen,\n"
+"\n"
+"danke fürs Eintragen! Hier sind alle, die am {date} im Dienst sind, damit ihr euch untereinander absprechen und offene Fragen klären könnt. Eine Antwort auf diese E-Mail erreicht euch alle.\n"
+"\n"
+"{update}\n"
+"\n"
+"{contacts}\n"
+"\n"
+"Kalender: {calendar_url}"
+
 #: includes/class-mailer.php:46
 msgid "{count} duties still need people ({week})"
 msgstr "Unterbesetzte Dienste: {count} ({week})"
@@ -1361,6 +1628,14 @@ msgstr "Nur Mailingliste: der oben eingestellte Ort (oder der Titel der Website)
 msgid "Mailing list only: number of weeks covered"
 msgstr "Nur Mailingliste: Anzahl der abgedeckten Wochen"
 
+#: includes/class-mailer.php:81
+msgid "Contact list only: everyone on duty that day (incl. linked duties) with email and phone"
+msgstr "Nur Kontaktliste: alle, die an dem Tag im Dienst sind (inkl. verknüpfter Dienste), mit E-Mail und Telefon"
+
+#: includes/class-mailer.php:82
+msgid "Contact list only: who joined or left since the last contact list (empty in the first one)"
+msgstr "Nur Kontaktliste: wer seit der letzten Kontaktliste dazugekommen oder weggefallen ist (leer bei der ersten)"
+
 #: includes/class-mailer.php:198
 msgid "This is your first duty with us – welcome, and thank you for joining in!"
 msgstr "Das ist dein erster Dienst bei uns – herzlich willkommen und danke, dass du mitmachst!"
@@ -1421,6 +1696,15 @@ msgstr "Deine Änderungen wurden gespeichert."
 #: includes/class-shortcode.php:96
 msgid "(optional)"
 msgstr "(optional)"
+
+#: includes/class-manage-handler.php:122
+#: includes/class-shortcode.php:98
+msgid "Your phone number"
+msgstr "Deine Telefonnummer"
+
+#: includes/class-manage-handler.php:130
+msgid "Your name, email address and phone number are shared with everyone on duty that day, so you can coordinate."
+msgstr "Dein Name, deine E-Mail-Adresse und Telefonnummer werden an alle weitergegeben, die an dem Tag im Dienst sind, damit ihr euch absprechen könnt."
 
 #: includes/class-manage-handler.php:134
 msgid "Change your details"
@@ -1525,6 +1809,14 @@ msgstr "Leider ist dieser Dienst schon ausgebucht."
 msgid "Your registration could not be saved. Please try again."
 msgstr "Deine Anmeldung konnte nicht gespeichert werden. Bitte versuch es noch einmal."
 
+#: includes/class-registration-service.php:131
+msgid "Please enter a valid phone number."
+msgstr "Bitte gib eine gültige Telefonnummer ein."
+
+#: includes/class-registration-service.php:134
+msgid "Please enter your phone number."
+msgstr "Bitte gib deine Telefonnummer ein."
+
 #: includes/class-rest-controller.php:122
 #: includes/class-rest-controller.php:160
 msgid "Your session has expired. Please reload the page and try again."
@@ -1569,7 +1861,6 @@ msgstr "danke %s!"
 msgid "one more person needed"
 msgstr "noch jemand gesucht"
 
-#. translators: %d: number of people still needed
 #: includes/class-scheduler.php:294
 #, php-format
 msgid "%d more person needed"
@@ -1589,7 +1880,6 @@ msgstr "Alle Dienste sind besetzt – es gibt nichts mehr zu tun."
 msgid "Already covered – a big thank you to everyone who signed up:"
 msgstr "Schon besetzt – ein großes Dankeschön an alle, die sich eingetragen haben:"
 
-#. translators: %d: number of duties that still need people
 #: includes/class-scheduler.php:309
 #, php-format
 msgid "%d duty still needs you"
@@ -1682,6 +1972,18 @@ msgstr "Wird nur für deine Bestätigung und Erinnerungen genutzt – nie angeze
 msgid "Shown publicly next to your name."
 msgstr "Wird öffentlich neben deinem Namen angezeigt."
 
+#: includes/class-shortcode.php:99
+msgid "Never shown publicly."
+msgstr "Wird nie öffentlich angezeigt."
+
+#: includes/class-shortcode.php:100
+msgid "Never shown publicly – only shared with the others on duty."
+msgstr "Wird nie öffentlich angezeigt – nur an die anderen im Dienst weitergegeben."
+
+#: includes/class-shortcode.php:101
+msgid "Your name, email address and phone number will be shared with everyone on duty that day, so you can get in touch and coordinate."
+msgstr "Dein Name, deine E-Mail-Adresse und Telefonnummer werden an alle weitergegeben, die an dem Tag im Dienst sind, damit ihr euch melden und absprechen könnt."
+
 #: includes/class-shortcode.php:102
 msgid "Sign up"
 msgstr "Eintragen"
@@ -1738,225 +2040,12 @@ msgstr "Gib die E-Mail-Adresse ein, mit der du dich angemeldet hast. Wir schicke
 msgid "Send me my links"
 msgstr "Links zuschicken"
 
-#: admin/class-admin.php:380
-msgid "not on public holidays"
-msgstr "nicht an Feiertagen"
+#: includes/class-smtp.php:42
+msgid "the site's normal mail (wp_mail)"
+msgstr "den normalen E-Mail-Versand der Website (wp_mail)"
 
-#: admin/views/spot-edit.php:102
-msgid "Public holidays"
-msgstr "Feiertage"
-
-#: admin/views/spot-edit.php:104
-msgid "Skip Austrian public holidays"
-msgstr "Österreichische Feiertage auslassen"
-
-#: admin/views/spot-edit.php:105
-msgid "No duty on statutory public holidays in Austria (e.g. Easter Monday, National Day, Christmas)."
-msgstr "Kein Dienst an gesetzlichen Feiertagen in Österreich (z. B. Ostermontag, Nationalfeiertag, Weihnachten)."
-
-#: admin/views/schedule.php:138
-#: includes/class-privacy.php:46
-msgid "Phone"
-msgstr "Telefon"
-
-#: admin/views/settings.php:24
-msgid "Contact list for everyone on duty"
-msgstr "Kontaktliste für alle im Dienst"
-
-#: admin/views/spot-edit.php:158
-msgid "Contact list"
-msgstr "Kontaktliste"
-
-#: admin/views/spot-edit.php:159
-msgid "Optional. Everyone on duty gets an email with the names, email addresses and phone numbers of the others, so they can coordinate. Once the first list is out, everyone gets an updated one whenever someone joins or cancels. The sign-up form then tells people that their details are shared."
-msgstr "Optional. Alle im Dienst bekommen eine E-Mail mit Namen, E-Mail-Adressen und Telefonnummern der anderen, damit sie sich absprechen können. Nach der ersten Liste bekommen alle eine aktualisierte, sobald sich jemand an- oder abmeldet. Das Anmeldeformular weist dann darauf hin, dass die Angaben weitergegeben werden."
-
-#: admin/views/spot-edit.php:162
-msgid "Phone number"
-msgstr "Telefonnummer"
-
-#: admin/views/spot-edit.php:165
-msgid "Don't ask"
-msgstr "Nicht abfragen"
-
-#: admin/views/spot-edit.php:166
-msgid "Optional"
-msgstr "Optional"
-
-#: admin/views/spot-edit.php:167
-msgid "Required"
-msgstr "Pflichtfeld"
-
-#: admin/views/spot-edit.php:169
-msgid "Asked for in the sign-up form. Never shown publicly; only in the contact list and on the admin schedule."
-msgstr "Wird im Anmeldeformular abgefragt. Nie öffentlich sichtbar, nur in der Kontaktliste und im Admin-Dienstplan."
-
-#: admin/views/spot-edit.php:173
-msgid "Send the list"
-msgstr "Liste senden"
-
-#: admin/views/spot-edit.php:178
-msgid "days before the duty"
-msgstr "Tage vor dem Dienst"
-
-#: admin/views/spot-edit.php:180
-msgid "Leave empty to not send it ahead of time. 0 = on the day itself."
-msgstr "Leer lassen, um sie nicht vorab zu senden. 0 = am Tag selbst."
-
-#: admin/views/spot-edit.php:181
-msgid "as soon as the minimum number of people has signed up"
-msgstr "sobald sich die Mindestanzahl an Personen angemeldet hat"
-
-#: admin/views/spot-edit.php:186
-msgid "Contact group"
-msgstr "Kontaktgruppe"
-
-#: admin/views/spot-edit.php:188
-msgid "e.g. open-space"
-msgstr "z. B. open-space"
-
-#: admin/views/spot-edit.php:189
-msgid "Optional. Spots with the same group name share one contact list per day: everyone on any of them that day gets the details of all the others. Leave empty for a list of this spot only."
-msgstr "Optional. Dienste mit demselben Gruppennamen teilen sich eine Kontaktliste pro Tag: Alle, die an diesem Tag bei einem davon eingetragen sind, bekommen die Angaben aller anderen. Leer lassen für eine Liste nur dieses Dienstes."
-
-#. translators: %s: names
-#: includes/class-contacts.php:133
+#. translators: 1: SMTP host, 2: port
+#: includes/class-smtp.php:45
 #, php-format
-msgid "New: %s."
-msgstr "Neu dabei: %s."
-
-#. translators: %s: names
-#: includes/class-contacts.php:137
-#, php-format
-msgid "No longer on duty: %s."
-msgstr "Nicht mehr dabei: %s."
-
-#: includes/class-contacts.php:139
-msgid "The list has changed since our last email."
-msgstr "Die Liste hat sich seit unserer letzten E-Mail geändert."
-
-#: includes/class-mailer.php:41
-msgid "Who is on duty: {spot} on {date}"
-msgstr "Wer ist dabei: {spot} am {date}"
-
-#: includes/class-mailer.php:42
-msgid ""
-"Hello everyone,\n"
-"\n"
-"thank you for signing up! Here is everyone on duty on {date}, so you can get in touch with each other and sort out any open questions. Replying to this email reaches all of you.\n"
-"\n"
-"{update}\n"
-"\n"
-"{contacts}\n"
-"\n"
-"Calendar: {calendar_url}"
-msgstr ""
-"Hallo zusammen,\n"
-"\n"
-"danke fürs Eintragen! Hier sind alle, die am {date} im Dienst sind, damit ihr euch untereinander absprechen und offene Fragen klären könnt. Eine Antwort auf diese E-Mail erreicht euch alle.\n"
-"\n"
-"{update}\n"
-"\n"
-"{contacts}\n"
-"\n"
-"Kalender: {calendar_url}"
-
-#: includes/class-mailer.php:81
-msgid "Contact list only: everyone on duty that day (incl. linked duties) with email and phone"
-msgstr "Nur Kontaktliste: alle, die an dem Tag im Dienst sind (inkl. verknüpfter Dienste), mit E-Mail und Telefon"
-
-#: includes/class-mailer.php:82
-msgid "Contact list only: who joined or left since the last contact list (empty in the first one)"
-msgstr "Nur Kontaktliste: wer seit der letzten Kontaktliste dazugekommen oder weggefallen ist (leer bei der ersten)"
-
-#: includes/class-manage-handler.php:122
-#: includes/class-shortcode.php:98
-msgid "Your phone number"
-msgstr "Deine Telefonnummer"
-
-#: includes/class-manage-handler.php:130
-msgid "Your name, email address and phone number are shared with everyone on duty that day, so you can coordinate."
-msgstr "Dein Name, deine E-Mail-Adresse und Telefonnummer werden an alle weitergegeben, die an dem Tag im Dienst sind, damit ihr euch absprechen könnt."
-
-#: includes/class-registration-service.php:131
-msgid "Please enter a valid phone number."
-msgstr "Bitte gib eine gültige Telefonnummer ein."
-
-#: includes/class-registration-service.php:134
-msgid "Please enter your phone number."
-msgstr "Bitte gib deine Telefonnummer ein."
-
-#: includes/class-shortcode.php:99
-msgid "Never shown publicly."
-msgstr "Wird nie öffentlich angezeigt."
-
-#: includes/class-shortcode.php:100
-msgid "Never shown publicly – only shared with the others on duty."
-msgstr "Wird nie öffentlich angezeigt – nur an die anderen im Dienst weitergegeben."
-
-#: includes/class-shortcode.php:101
-msgid "Your name, email address and phone number will be shared with everyone on duty that day, so you can get in touch and coordinate."
-msgstr "Dein Name, deine E-Mail-Adresse und Telefonnummer werden an alle weitergegeben, die an dem Tag im Dienst sind, damit ihr euch melden und absprechen könnt."
-
-#: admin/views/settings.php:93
-msgid "Optional. Leave empty to use the WordPress default. Bounces also go to this address."
-msgstr "Optional. Leer lassen, um die WordPress-Voreinstellung zu verwenden. Unzustellbare Mails gehen ebenfalls an diese Adresse."
-
-#: admin/views/settings.php:171
-msgid "Optional. Use an address that can receive mail and is allowed to post to the list (usually a member), otherwise the list may reject the mail and the bounce gets lost. Empty means the general sender email above."
-msgstr "Optional. Verwende eine Adresse, die Mails empfangen kann und an die Liste schreiben darf (meist ein Mitglied), sonst lehnt die Liste die Mail womöglich ab und die Rückmeldung geht verloren. Leer heißt: die allgemeine Absender-E-Mail oben."
-
-#: admin/class-admin.php:316
-msgid "Please enter a valid email address for the test."
-msgstr "Bitte gib eine gültige E-Mail-Adresse für den Test ein."
-
-#. translators: %s: site title
-#: admin/class-admin.php:331
-#, php-format
-msgid "[%s] Test email from the Duty Planner"
-msgstr "[%s] Test-E-Mail vom Dienstplaner"
-
-#. translators: %s: sender address
-#: admin/class-admin.php:333
-#, php-format
-msgid ""
-"This is a test email from the Duty Planner. If you can read it, sending works.\n"
-"\n"
-"Sender: %s"
-msgstr ""
-"Das ist eine Test-E-Mail vom Dienstplaner. Wenn du sie lesen kannst, funktioniert der Versand.\n"
-"\n"
-"Absender: %s"
-
-#. translators: 1: recipient, 2: error message
-#: admin/class-admin.php:341
-#, php-format
-msgid "The test email to %1$s could not be sent: %2$s"
-msgstr "Die Test-E-Mail an %1$s konnte nicht gesendet werden: %2$s"
-
-#. translators: 1: recipient, 2: error message
-#: admin/class-admin.php:341
-msgid "unknown error"
-msgstr "unbekannter Fehler"
-
-#. translators: 1: recipient, 2: sender address
-#: admin/class-admin.php:344
-#, php-format
-msgid "Test email sent to %1$s from %2$s. If it doesn't arrive, check the spam folder and, for a rejection, the sender's inbox."
-msgstr "Test-E-Mail an %1$s von %2$s gesendet. Kommt sie nicht an, schau in den Spam-Ordner und, falls sie abgelehnt wurde, ins Postfach des Absenders."
-
-#: admin/views/settings.php:305
-msgid "Test email"
-msgstr "Test-E-Mail"
-
-#: admin/views/settings.php:309
-msgid "Send to"
-msgstr "Senden an"
-
-#: admin/views/settings.php:311
-msgid "Send test email"
-msgstr "Test-E-Mail senden"
-
-#: admin/views/settings.php:313
-msgid "Sends a short test email with the saved settings – save your changes first. It uses the same sender as the real emails: sent to the mailing list address, it comes from the mailing list sender, so you can check that the list accepts it."
-msgstr "Sendet eine kurze Test-E-Mail mit den gespeicherten Einstellungen – speichere Änderungen also vorher. Sie verwendet denselben Absender wie die echten E-Mails: An die Mailingliste geschickt, kommt sie vom Absender der Mailingliste, so siehst du, ob die Liste sie annimmt."
+msgid "the SMTP server %1$s:%2$d"
+msgstr "den SMTP-Server %1$s:%2$d"

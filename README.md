@@ -31,7 +31,8 @@ The plugin lives in [`duty-planner/`](duty-planner/). See [Installation](#instal
 - **Admin screens**:
   - Schedule: fill status, registrants with emails, add/remove people, cancel/restore single dates.
   - Spots.
-  - Settings, including "Send admin alert now" and "Send mailing list mail now" buttons, and a **test email** to any address, with the same sender the real emails use (sent to the mailing list address, it comes from the mailing list sender, so you can check the list accepts it). A failed send shows the error.
+  - Settings, including "Send admin alert now" and "Send mailing list mail now" buttons, and a **test email** with the same sender and mail server the real emails use. It goes to an address you enter (your own by default), never to the mailing list. The result says whether it went through the own mail server or the site's normal mail, and a failed send shows the error. The *Mail server* section has its own *Send to* field and button for the same test.
+- **Own mail server** (optional): send the plugin's emails through an SMTP server of their own (host, port, STARTTLS/SSL/none, login). Only the Duty Planner emails use it; all other mail on the site stays as it is. When it's off, the emails go out through `wp_mail` like everything else, including any SMTP plugin. The password is stored encrypted with a key from the WordPress salts and never shown again (leave the field empty to keep it). You can also set it as `DUTYPLAN_SMTP_PASSWORD` in `wp-config.php`, which takes precedence. If the salts change, enter the password again.
 - Protection for public sign-up: overbooking lock, duplicate check, honeypot, nonce and a per-IP rate limit.
 - Hooks into WordPress privacy export/erase. Uninstall deletes the data only if you opt in.
 
@@ -64,12 +65,12 @@ If you'd rather copy files over SFTP or SSH, put the `duty-planner/` folder into
    - choose that page as **Calendar page**. Tick **Keep the calendar page unlisted** if it should be reachable only by its link. The link (with a *Copy link* button) is then shown at the top of the plugin's Schedule, Spots and Settings screens, and the page is labelled *Duty Planner calendar* in the Pages list.
    - fill in the **alert recipients**, plus the weekday and time for the weekly alert.
    - optionally enter the **mailing list** address for the weekly overview to everyone, plus its weekday, time and number of weeks.
-   - optionally set the sender name/email (bounces go there too), the allowlist and the email texts.
+   - optionally set the sender name/email (bounces go there too), an own mail server, the allowlist and the email texts.
 3. **Duty Planner → Add spot**: create your duties.
 
 ### 4. Check email and cron on the live site
 
-- **Email delivery:** many hosts don't send `wp_mail` reliably. Use an SMTP plugin (e.g. WP Mail SMTP), then send a test email from *Duty Planner → Settings* (bottom of the page) and sign up yourself once to confirm the confirmation email arrives.
+- **Email delivery:** many hosts don't send `wp_mail` reliably. Use an SMTP plugin (e.g. WP Mail SMTP), or set an **own mail server** for the Duty Planner emails only under *Settings*, then send a test email from *Duty Planner → Settings* (bottom of the page) and sign up yourself once to confirm the confirmation email arrives.
 - **Cron:** WP-Cron only fires when someone visits the site. On quiet sites, ask your host to run a real cron job every 5–15 minutes:
 
   ```

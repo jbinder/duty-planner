@@ -95,6 +95,64 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 			</tr>
 		</table>
 
+		<h2 class="title"><?php esc_html_e( 'Mail server', 'duty-planner' ); ?></h2>
+		<p><?php esc_html_e( 'Optional. Sends the Duty Planner emails through their own SMTP server. All other emails of the site stay as they are. When this is off, the Duty Planner emails go out like every other email of the site (including any SMTP plugin).', 'duty-planner' ); ?></p>
+		<table class="form-table" role="presentation">
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Own mail server', 'duty-planner' ); ?></th>
+				<td>
+					<label><input type="checkbox" name="<?php echo esc_attr( $field( 'smtp_enabled' ) ); ?>" value="1" <?php checked( $settings['smtp_enabled'] ); ?>> <?php esc_html_e( 'Send the Duty Planner emails through this SMTP server', 'duty-planner' ); ?></label>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="dp-smtp-host"><?php esc_html_e( 'SMTP host', 'duty-planner' ); ?></label></th>
+				<td><input type="text" id="dp-smtp-host" class="regular-text code" name="<?php echo esc_attr( $field( 'smtp_host' ) ); ?>" value="<?php echo esc_attr( $settings['smtp_host'] ); ?>" placeholder="smtp.example.org" autocomplete="off"></td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="dp-smtp-port"><?php esc_html_e( 'Port and encryption', 'duty-planner' ); ?></label></th>
+				<td>
+					<input type="number" id="dp-smtp-port" min="1" max="65535" class="small-text" name="<?php echo esc_attr( $field( 'smtp_port' ) ); ?>" value="<?php echo esc_attr( $settings['smtp_port'] ); ?>">
+					<select name="<?php echo esc_attr( $field( 'smtp_encryption' ) ); ?>" aria-label="<?php esc_attr_e( 'Encryption', 'duty-planner' ); ?>">
+						<option value="tls" <?php selected( $settings['smtp_encryption'], 'tls' ); ?>><?php esc_html_e( 'STARTTLS (usually port 587)', 'duty-planner' ); ?></option>
+						<option value="ssl" <?php selected( $settings['smtp_encryption'], 'ssl' ); ?>><?php esc_html_e( 'SSL/TLS (usually port 465)', 'duty-planner' ); ?></option>
+						<option value="" <?php selected( $settings['smtp_encryption'], '' ); ?>><?php esc_html_e( 'None (not recommended)', 'duty-planner' ); ?></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="dp-smtp-user"><?php esc_html_e( 'Username', 'duty-planner' ); ?></label></th>
+				<td>
+					<input type="text" id="dp-smtp-user" class="regular-text" name="<?php echo esc_attr( $field( 'smtp_username' ) ); ?>" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" autocomplete="off">
+					<p class="description"><?php esc_html_e( 'Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – set it as the sender email above.', 'duty-planner' ); ?></p>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><label for="dp-smtp-pass"><?php esc_html_e( 'Password', 'duty-planner' ); ?></label></th>
+				<td>
+					<?php if ( null !== Smtp::password_from_constant() ) : ?>
+						<p class="description"><?php esc_html_e( 'Set in wp-config.php (DUTYPLAN_SMTP_PASSWORD).', 'duty-planner' ); ?></p>
+					<?php else : ?>
+						<?php $has_password = '' !== (string) $settings['smtp_password']; ?>
+						<input type="password" id="dp-smtp-pass" class="regular-text" name="<?php echo esc_attr( $field( 'smtp_password_new' ) ); ?>" value="" autocomplete="new-password" placeholder="<?php echo $has_password ? esc_attr__( 'Saved – leave empty to keep it', 'duty-planner' ) : ''; ?>">
+						<?php if ( $has_password && '' === Smtp::decrypt( (string) $settings['smtp_password'] ) ) : ?>
+							<p class="description" style="color:#b32d2e"><?php esc_html_e( 'The saved password can no longer be read (the security keys in wp-config.php have changed). Please enter it again.', 'duty-planner' ); ?></p>
+						<?php endif; ?>
+						<p class="description"><?php esc_html_e( 'Stored encrypted and never shown again. Alternatively, define DUTYPLAN_SMTP_PASSWORD in wp-config.php.', 'duty-planner' ); ?></p>
+					<?php endif; ?>
+				</td>
+			</tr>
+			<tr>
+				<th scope="row"><?php esc_html_e( 'Test', 'duty-planner' ); ?></th>
+				<td>
+					<?php /* Belongs to the separate form after this one (forms can't be nested): same handler as the test email below. */ ?>
+					<label for="dp-smtp-test-to"><?php esc_html_e( 'Send to', 'duty-planner' ); ?></label>
+					<input type="email" id="dp-smtp-test-to" class="regular-text" name="to" form="dp-smtp-test" required value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>">
+					<button type="submit" class="button" form="dp-smtp-test"><?php esc_html_e( 'Send test email', 'duty-planner' ); ?></button>
+					<p class="description"><?php esc_html_e( 'Sends a short test email with the saved settings – save your changes first. The result shows whether it went through this server. Test emails never go to the mailing list.', 'duty-planner' ); ?></p>
+				</td>
+			</tr>
+		</table>
+
 		<h2 class="title"><?php esc_html_e( 'Reminders', 'duty-planner' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
@@ -302,6 +360,10 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 		</p>
 	</form>
 
+	<form id="dp-smtp-test" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<?php Admin::form_fields( 'dutyplan_test_mail' ); ?>
+	</form>
+
 	<h2><?php esc_html_e( 'Test email', 'duty-planner' ); ?></h2>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 		<?php Admin::form_fields( 'dutyplan_test_mail' ); ?>
@@ -310,6 +372,6 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 			<input type="email" id="dp-test-to" class="regular-text" name="to" required value="<?php echo esc_attr( wp_get_current_user()->user_email ); ?>">
 			<button class="button"><?php esc_html_e( 'Send test email', 'duty-planner' ); ?></button>
 		</p>
-		<p class="description"><?php esc_html_e( 'Sends a short test email with the saved settings – save your changes first. It uses the same sender as the real emails: sent to the mailing list address, it comes from the mailing list sender, so you can check that the list accepts it.', 'duty-planner' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Sends a short test email with the saved settings – save your changes first. It uses the same sender and mail server as the real emails. Test emails never go to the mailing list.', 'duty-planner' ); ?></p>
 	</form>
 </div>

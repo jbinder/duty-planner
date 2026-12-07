@@ -315,10 +315,12 @@ class Admin {
 		if ( ! is_email( $to ) ) {
 			self::redirect( $back, 'error', __( 'Please enter a valid email address for the test.', 'duty-planner' ) );
 		}
-		// Same sender the plugin uses for real: the mailing list's own sender for list addresses.
-		$is_list = in_array( strtolower( $to ), array_map( 'strtolower', Settings::list_recipients() ), true );
-		$from    = $is_list ? (string) Settings::get( 'list_from_email' ) : '';
-		$used = Mailer::effective_from( $from );
+		// A test never goes to real recipients: the mailing list reaches everyone on it.
+		if ( in_array( strtolower( $to ), array_map( 'strtolower', Settings::list_recipients() ), true ) ) {
+			self::redirect( $back, 'error', __( 'Test emails are never sent to the mailing list. Please use your own address.', 'duty-planner' ) );
+		}
+		$used  = Mailer::effective_from();
+		$route = Smtp::describe();
 
 		$error = '';
 		$catch = static function ( $wp_error ) use ( &$error ) {
@@ -329,19 +331,18 @@ class Admin {
 			$to,
 			/* translators: %s: site title */
 			sprintf( __( '[%s] Test email from the Duty Planner', 'duty-planner' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
-			/* translators: %s: sender address */
-			sprintf( __( "This is a test email from the Duty Planner. If you can read it, sending works.\n\nSender: %s", 'duty-planner' ), $used ),
-			array(),
-			$from
+			/* translators: 1: sender address, 2: how it was sent, e.g. "the SMTP server smtp.example.org:587" */
+			sprintf( __( "This is a test email from the Duty Planner. If you can read it, sending works.\n\nSender: %1\$s\nSent through: %2\$s", 'duty-planner' ), $used, $route ),
+			array()
 		);
 		remove_action( 'wp_mail_failed', $catch );
 
 		if ( ! $sent ) {
-			/* translators: 1: recipient, 2: error message */
-			self::redirect( $back, 'error', sprintf( __( 'The test email to %1$s could not be sent: %2$s', 'duty-planner' ), $to, $error ?: __( 'unknown error', 'duty-planner' ) ) );
+			/* translators: 1: recipient, 2: how it was sent, 3: error message */
+			self::redirect( $back, 'error', sprintf( __( 'The test email to %1$s through %2$s could not be sent: %3$s', 'duty-planner' ), $to, $route, $error ?: __( 'unknown error', 'duty-planner' ) ) );
 		}
-		/* translators: 1: recipient, 2: sender address */
-		self::redirect( $back, 'success', sprintf( __( 'Test email sent to %1$s from %2$s. If it doesn\'t arrive, check the spam folder and, for a rejection, the sender\'s inbox.', 'duty-planner' ), $to, $used ) );
+		/* translators: 1: recipient, 2: sender address, 3: how it was sent */
+		self::redirect( $back, 'success', sprintf( __( 'Test email sent to %1$s from %2$s through %3$s. If it doesn\'t arrive, check the spam folder and, for a rejection, the sender\'s inbox.', 'duty-planner' ), $to, $used, $route ) );
 	}
 
 	/* --------------------------------------------------------------- Helpers */

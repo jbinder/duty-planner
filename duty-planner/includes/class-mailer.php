@@ -251,12 +251,25 @@ class Mailer {
 			add_filter( 'wp_mail_from', $email_cb );
 			add_action( 'phpmailer_init', $sender_cb );
 		}
+		// Our own SMTP server, if set: runs last, so it wins over SMTP plugins for our mails only.
+		$smtp     = Smtp::config();
+		$previous = array();
+		$smtp_cb  = static function ( $mailer ) use ( $smtp, &$previous ) {
+			$previous = Smtp::apply( $mailer, $smtp );
+		};
+		if ( $smtp ) {
+			add_action( 'phpmailer_init', $smtp_cb, PHP_INT_MAX );
+		}
 
 		$sent = wp_mail( $to, $subject, $body, array_merge( array( 'Content-Type: text/plain; charset=UTF-8' ), $headers ) );
 
 		remove_filter( 'wp_mail_from_name', $name_cb );
 		remove_filter( 'wp_mail_from', $email_cb );
 		remove_action( 'phpmailer_init', $sender_cb );
+		remove_action( 'phpmailer_init', $smtp_cb, PHP_INT_MAX );
+		if ( $previous && isset( $GLOBALS['phpmailer'] ) ) {
+			Smtp::restore( $GLOBALS['phpmailer'], $previous );
+		}
 		return (bool) $sent;
 	}
 }
