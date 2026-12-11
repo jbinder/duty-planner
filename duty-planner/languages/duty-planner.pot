@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "POT-Creation-Date: 2026-12-07T06:14:30+00:00\n"
-"Project-Id-Version: Duty Planner 1.12.0\n"
+"Project-Id-Version: Duty Planner 1.12.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/duty-planner\n"
 "X-Domain: duty-planner\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -663,7 +663,7 @@ msgid "Username"
 msgstr ""
 
 #: admin/views/settings.php:126
-msgid "Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – set it as the sender email above."
+msgid "Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – if the sender email above is empty and the login is an email address, the emails go out from the login."
 msgstr ""
 
 #: admin/views/settings.php:130

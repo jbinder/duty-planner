@@ -214,7 +214,7 @@ class Mailer {
 
 	/** The sender address a mail actually goes out with: override, general setting or the WordPress default. */
 	public static function effective_from( string $from_email = '' ): string {
-		$from_email = $from_email ?: (string) Settings::get( 'from_email' );
+		$from_email = self::configured_from( $from_email );
 		if ( $from_email ) {
 			return $from_email;
 		}
@@ -225,31 +225,46 @@ class Mailer {
 	}
 
 	/**
+	 * The sender set in the plugin: override, general setting, or else the SMTP login if it is an
+	 * email address (servers with a login usually only accept that one). Empty if none applies.
+	 */
+	public static function configured_from( string $from_email = '' ): string {
+		$from_email = $from_email ?: (string) Settings::get( 'from_email' );
+		if ( $from_email ) {
+			return $from_email;
+		}
+		$smtp = Smtp::config();
+		return $smtp && is_email( $smtp['username'] ) ? $smtp['username'] : '';
+	}
+
+	/**
 	 * @param string|string[] $to
 	 * @param string[]        $headers    Extra mail headers.
 	 * @param string          $from_email Sender for this mail only; empty means the general sender setting.
 	 */
 	public static function send( $to, string $subject, string $body, array $headers = array(), string $from_email = '' ): bool {
-		$from_name  = Settings::get( 'from_name' );
-		$from_email = $from_email ?: Settings::get( 'from_email' );
+		$from_name  = (string) Settings::get( 'from_name' );
+		$from_email = self::configured_from( $from_email );
 		$name_cb    = static function () use ( $from_name ) {
 			return $from_name;
 		};
 		$email_cb   = static function () use ( $from_email ) {
 			return $from_email;
 		};
-		// Bounces go to the envelope sender, which WordPress leaves to the server (often an
-		// address nobody reads). Point it at the configured sender, so they reach a real mailbox.
-		$sender_cb  = static function ( $mailer ) use ( $from_email ) {
+		// Runs last, so a wp_mail_from filter of another plugin or the host can't swap our sender
+		// for wordpress@… again. Bounces go to the envelope sender, which WordPress leaves to the
+		// server (often an address nobody reads): point it at the sender, so they reach a real mailbox.
+		$sender_cb  = static function ( $mailer ) use ( $from_email, $from_name ) {
+			$mailer->setFrom( $from_email, '' !== $from_name ? $from_name : $mailer->FromName, false );
 			$mailer->Sender = $from_email;
 		};
 
-		if ( $from_name ) {
+		if ( '' !== $from_name ) {
 			add_filter( 'wp_mail_from_name', $name_cb );
 		}
 		if ( $from_email ) {
 			add_filter( 'wp_mail_from', $email_cb );
-			add_action( 'phpmailer_init', $sender_cb );
+			add_action( 'phpmailer_init', $sender_cb, PHP_INT_MAX );
 		}
 		// Our own SMTP server, if set: runs last, so it wins over SMTP plugins for our mails only.
 		$smtp     = Smtp::config();
@@ -265,7 +280,7 @@ class Mailer {
 
 		remove_filter( 'wp_mail_from_name', $name_cb );
 		remove_filter( 'wp_mail_from', $email_cb );
-		remove_action( 'phpmailer_init', $sender_cb );
+		remove_action( 'phpmailer_init', $sender_cb, PHP_INT_MAX );
 		remove_action( 'phpmailer_init', $smtp_cb, PHP_INT_MAX );
 		if ( $previous && isset( $GLOBALS['phpmailer'] ) ) {
 			Smtp::restore( $GLOBALS['phpmailer'], $previous );

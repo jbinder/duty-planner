@@ -667,8 +667,8 @@ msgid "Username"
 msgstr "Benutzername"
 
 #: admin/views/settings.php:126
-msgid "Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – set it as the sender email above."
-msgstr "Leer lassen, wenn der Server keine Anmeldung braucht. Viele Server akzeptieren nur die Absender-E-Mail, die zu dieser Anmeldung gehört – trag sie oben als Absender-E-Mail ein."
+msgid "Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – if the sender email above is empty and the login is an email address, the emails go out from the login."
+msgstr "Leer lassen, wenn der Server keine Anmeldung braucht. Viele Server akzeptieren nur die Absender-E-Mail, die zu dieser Anmeldung gehört – ist oben keine Absender-E-Mail eingetragen und die Anmeldung eine E-Mail-Adresse, gehen die E-Mails von der Anmeldung aus."
 
 #: admin/views/settings.php:130
 msgid "Password"

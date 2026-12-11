@@ -123,7 +123,7 @@ $last_list  = get_option( Scheduler::LAST_LIST_OPT );
 				<th scope="row"><label for="dp-smtp-user"><?php esc_html_e( 'Username', 'duty-planner' ); ?></label></th>
 				<td>
 					<input type="text" id="dp-smtp-user" class="regular-text" name="<?php echo esc_attr( $field( 'smtp_username' ) ); ?>" value="<?php echo esc_attr( $settings['smtp_username'] ); ?>" autocomplete="off">
-					<p class="description"><?php esc_html_e( 'Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – set it as the sender email above.', 'duty-planner' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Leave empty if the server does not need a login. Many servers only accept the sender email that belongs to this login – if the sender email above is empty and the login is an email address, the emails go out from the login.', 'duty-planner' ); ?></p>
 				</td>
 			</tr>
 			<tr>
